@@ -150,6 +150,19 @@
     var countBadge = document.getElementById("kv3-cart-count");
     if (countBadge) countBadge.textContent = String(picks.length);
 
+    var mobCountBadge = document.getElementById("kv3-mobile-cart-count");
+    if (mobCountBadge) mobCountBadge.textContent = String(picks.length);
+
+    var drawerZalo = document.getElementById("kv3-drawer-zalo");
+    if (drawerZalo) {
+      var baseDrawerUrl = drawerZalo.getAttribute("data-base-url") || drawerZalo.href.split("?")[0];
+      drawerZalo.setAttribute("data-base-url", baseDrawerUrl);
+      var listText = picks.length > 0
+        ? "Chào Kho Vang Nhập Khẩu, tôi cần báo giá các mẫu: " + picks.map(function (p) { return p.name; }).join(", ")
+        : "Chào Kho Vang Nhập Khẩu, tôi cần tư vấn báo giá hộp quà Tết 2027.";
+      drawerZalo.href = baseDrawerUrl + "?text=" + encodeURIComponent(listText);
+    }
+
     var summaryInput = document.getElementById("kv3-chosen-summary");
     if (summaryInput) {
       summaryInput.value = picks.length > 0
@@ -357,6 +370,7 @@
     var drawer = document.getElementById("kv3-drawer");
     var openBtn = document.getElementById("kv3-open-drawer-btn");
     var openInlineBtn = document.getElementById("kv3-open-drawer-inline");
+    var mobCartBtn = document.getElementById("kv3-mob-cart-btn");
     var closeBtn = document.getElementById("kv3-close-drawer-btn");
     var toFormBtn = document.getElementById("kv3-drawer-to-form");
 
@@ -370,6 +384,7 @@
 
     if (openBtn) openBtn.addEventListener("click", openDrawer);
     if (openInlineBtn) openInlineBtn.addEventListener("click", openDrawer);
+    if (mobCartBtn) mobCartBtn.addEventListener("click", openDrawer);
     if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
 
     if (toFormBtn) {
@@ -429,6 +444,13 @@
     var form = document.getElementById("kv3-quote-form");
     var clearBtn = document.getElementById("kv3-clear-list");
     var feedback = document.getElementById("kv3-form-feedback");
+    var successModal = document.getElementById("kv3-success-modal");
+    var successDesc = document.getElementById("kv3-success-desc");
+    var successZalo = document.getElementById("kv3-success-zalo");
+    var successCopy = document.getElementById("kv3-success-copy");
+    var successClose = document.getElementById("kv3-success-close");
+    var copyNote = document.getElementById("kv3-copy-note");
+    var lastMessage = "";
 
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
@@ -442,11 +464,104 @@
     if (form) {
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        var name = (document.getElementById("kv3-name") || {}).value || "";
-        var phone = (document.getElementById("kv3-phone") || {}).value || "";
+        var name = ((document.getElementById("kv3-name") || {}).value || "").trim();
+        var phone = ((document.getElementById("kv3-phone") || {}).value || "").trim();
+        var company = ((document.getElementById("kv3-company") || {}).value || "").trim();
+        var qty = ((document.getElementById("kv3-qty") || {}).value || "").trim();
+        var chosen = ((document.getElementById("kv3-chosen-summary") || {}).value || "").trim();
+
+        lastMessage = "Chào Kho Vang Nhập Khẩu, tôi là " + name + " (" + phone + ")" +
+          (company ? ", đơn vị: " + company : "") +
+          (qty ? ", số lượng: " + qty : "") +
+          ". Mẫu quan tâm: " + chosen;
+
         if (feedback) {
-          feedback.textContent = "Đã ghi nhận yêu cầu của " + name.trim() + " (" + phone.trim() + "). Chuyên viên Kho Vang Nhập Khẩu sẽ liên hệ qua Hotline/Zalo 0973 839 632.";
+          feedback.textContent = "Đã ghi nhận yêu cầu của " + name + " (" + phone + "). Chuyên viên Kho Vang Nhập Khẩu sẽ liên hệ qua Hotline/Zalo 0973 839 632.";
         }
+        if (successDesc) {
+          successDesc.textContent = "Cảm ơn " + name + " (" + phone + "). Bấm nút bên dưới để mở Zalo gửi nhanh danh sách tới Hotline 0973 839 632.";
+        }
+        if (successZalo) {
+          var baseSuccessUrl = successZalo.getAttribute("data-base-url") || successZalo.href.split("?")[0];
+          successZalo.setAttribute("data-base-url", baseSuccessUrl);
+          successZalo.href = baseSuccessUrl + "?text=" + encodeURIComponent(lastMessage);
+        }
+        if (copyNote) copyNote.textContent = "";
+        if (successModal) successModal.removeAttribute("hidden");
+      });
+    }
+
+    if (successCopy) {
+      successCopy.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText && lastMessage) {
+          navigator.clipboard.writeText(lastMessage).then(function () {
+            if (copyNote) copyNote.textContent = "Đã sao chép nội dung báo giá để dán nhanh vào Zalo.";
+          }).catch(function () {
+            if (copyNote) copyNote.textContent = lastMessage;
+          });
+        } else if (copyNote) {
+          copyNote.textContent = lastMessage;
+        }
+      });
+    }
+
+    if (successClose && successModal) {
+      successClose.addEventListener("click", function () {
+        successModal.setAttribute("hidden", "hidden");
+      });
+    }
+  }
+
+  function bindScrollAndReveal() {
+    var revealEls = document.querySelectorAll(".kv-reveal");
+    if (revealEls.length > 0) {
+      document.documentElement.classList.add("kv-reveal-ready");
+      var viewH = window.innerHeight || 900;
+
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add("is-visible");
+              io.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.06 });
+
+        for (var j = 0; j < revealEls.length; j++) {
+          var rect = revealEls[j].getBoundingClientRect();
+          if (rect.top < viewH * 1.05) {
+            revealEls[j].classList.add("is-visible");
+          } else {
+            io.observe(revealEls[j]);
+          }
+        }
+      } else {
+        for (var k = 0; k < revealEls.length; k++) {
+          revealEls[k].classList.add("is-visible");
+        }
+      }
+    }
+
+    var scrollTopBtn = document.getElementById("kv3-scroll-top");
+    var mobileBar = document.getElementById("kv3-mobile-bar");
+
+    function onScroll() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (scrollTopBtn) {
+        scrollTopBtn.classList.toggle("is-visible", y > 360);
+      }
+      if (mobileBar) {
+        mobileBar.classList.toggle("is-visible", y > 260);
+      }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    if (scrollTopBtn) {
+      scrollTopBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
   }
@@ -458,5 +573,6 @@
     bindPickAndQuickView();
     bindDrawerAndModals();
     bindQuoteForm();
+    bindScrollAndReveal();
   });
 })();

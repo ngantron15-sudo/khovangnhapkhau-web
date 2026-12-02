@@ -30,6 +30,12 @@
         --nh-hero-text: #FBE394;
         --nh-hero-sub: #FFF6E0;
         --nh-radius: 20px;
+        --nh-shadow-card: 0 10px 28px rgba(59, 30, 20, 0.06);
+        --nh-shadow-hover: 0 22px 42px -12px rgba(90, 20, 25, 0.24), 0 8px 18px -6px rgba(90, 20, 25, 0.14);
+        --nh-pulse-gold-a: rgba(255, 215, 0, 0.55);
+        --nh-pulse-gold-b: rgba(255, 215, 0, 0);
+        --nh-pulse-green-a: rgba(21, 128, 61, 0.55);
+        --nh-pulse-green-b: rgba(21, 128, 61, 0);
       }
 
       [data-thm-isolate="domain"] {
@@ -51,6 +57,12 @@
         --nh-hero-text: #FBE394;
         --nh-hero-sub: #FFF6E0;
         --nh-radius: 20px;
+        --nh-shadow-card: 0 10px 28px rgba(59, 30, 20, 0.06);
+        --nh-shadow-hover: 0 22px 42px -12px rgba(90, 20, 25, 0.24), 0 8px 18px -6px rgba(90, 20, 25, 0.14);
+        --nh-pulse-gold-a: rgba(255, 215, 0, 0.55);
+        --nh-pulse-gold-b: rgba(255, 215, 0, 0);
+        --nh-pulse-green-a: rgba(21, 128, 61, 0.55);
+        --nh-pulse-green-b: rgba(21, 128, 61, 0);
       }
     }
 
@@ -203,6 +215,14 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
+        animation: kv-pulse-gold 2.4s infinite;
+        transition-property: transform, box-shadow;
+        transition-duration: 220ms;
+      }
+
+      [data-thm-isolate="domain"] .nh-cart-btn:hover {
+        animation: none;
+        transform: scale(1.05);
       }
 
       [data-thm-isolate="domain"] .nh-cart-count {
@@ -258,6 +278,20 @@
         padding: 12px 12px 14px;
         display: grid;
         gap: 10px;
+        overflow: hidden;
+        transition-property: transform, box-shadow, border-color;
+        transition-duration: 280ms;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      [data-thm-isolate="domain"] .nh-pedestal-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--nh-gold-bright);
+      }
+
+      [data-thm-isolate="domain"] .nh-pedestal-img-box {
+        border-radius: 14px;
+        overflow: hidden;
       }
 
       [data-thm-isolate="domain"] .nh-pedestal-img {
@@ -266,6 +300,13 @@
         object-fit: cover;
         border-radius: 14px;
         display: block;
+        transition-property: transform;
+        transition-duration: 480ms;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      [data-thm-isolate="domain"] .nh-pedestal-card:hover .nh-pedestal-img {
+        transform: scale(1.07);
       }
 
       [data-thm-isolate="domain"] .nh-pedestal-cap {
@@ -334,12 +375,24 @@
         align-items: center;
       }
 
+      [data-thm-isolate="domain"] .nh-about-photo-wrap {
+        border-radius: var(--nh-radius);
+        overflow: hidden;
+      }
+
       [data-thm-isolate="domain"] .nh-about-photo {
         width: 100%;
         aspect-ratio: 4 / 3;
         object-fit: cover;
         border-radius: var(--nh-radius);
         display: block;
+        transition-property: transform;
+        transition-duration: 480ms;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      [data-thm-isolate="domain"] .nh-about-photo-wrap:hover .nh-about-photo {
+        transform: scale(1.06);
       }
 
       [data-thm-isolate="domain"] .nh-about-content {
@@ -375,6 +428,14 @@
         text-align: center;
         display: grid;
         gap: 4px;
+        transition-property: transform, box-shadow;
+        transition-duration: 280ms;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      [data-thm-isolate="domain"] .nh-stat-box:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--nh-shadow-hover);
       }
 
       [data-thm-isolate="domain"] .nh-stat-num {
@@ -404,6 +465,14 @@
         display: grid;
         gap: 22px;
         align-content: start;
+        transition-property: transform, box-shadow;
+        transition-duration: 280ms;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      [data-thm-isolate="domain"] .nh-why-col:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--nh-shadow-hover);
       }
 
       [data-thm-isolate="domain"] .nh-why-item {
@@ -469,7 +538,15 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        box-shadow: 0 10px 28px rgba(59, 30, 20, 0.06);
+        box-shadow: var(--nh-shadow-card);
+        transition-property: transform, box-shadow;
+        transition-duration: 280ms;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      [data-thm-isolate="domain"] .nh-prod-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--nh-shadow-hover);
       }
 
       [data-thm-isolate="domain"] .nh-prod-card[hidden] {
@@ -484,6 +561,7 @@
         background: transparent;
         cursor: pointer;
         min-height: 44px;
+        overflow: hidden;
       }
 
       [data-thm-isolate="domain"] .nh-prod-img {
@@ -491,6 +569,13 @@
         aspect-ratio: 1 / 1;
         object-fit: cover;
         display: block;
+        transition-property: transform;
+        transition-duration: 480ms;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      [data-thm-isolate="domain"] .nh-prod-card:hover .nh-prod-img {
+        transform: scale(1.08);
       }
 
       [data-thm-isolate="domain"] .nh-prod-body {
@@ -561,6 +646,14 @@
         display: grid;
         gap: 10px;
         align-content: start;
+        transition-property: transform, box-shadow;
+        transition-duration: 280ms;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      [data-thm-isolate="domain"] .nh-offer-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--nh-shadow-hover);
       }
 
       [data-thm-isolate="domain"] .nh-offer-h3 {
@@ -607,6 +700,17 @@
         align-items: center;
         justify-content: center;
         cursor: pointer;
+        transition-property: transform, box-shadow;
+        transition-duration: 220ms;
+      }
+
+      [data-thm-isolate="domain"] .nh-vip-strip .nh-btn-gold {
+        animation: kv-pulse-gold 2.4s infinite;
+      }
+
+      [data-thm-isolate="domain"] .nh-btn-gold:hover {
+        animation: none;
+        transform: scale(1.04);
       }
 
       [data-thm-isolate="domain"] .nh-btn-outline-light {
@@ -785,6 +889,9 @@
         font-weight: 800;
         font-size: 0.78rem;
         box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+        animation: kv-pulse-green 2.2s infinite;
+        transition-property: transform, box-shadow;
+        transition-duration: 220ms;
       }
 
       [data-thm-isolate="domain"] .nh-float-fb {
@@ -801,6 +908,8 @@
         font-weight: 800;
         font-size: 0.78rem;
         box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+        transition-property: transform, box-shadow;
+        transition-duration: 220ms;
       }
 
       [data-thm-isolate="domain"] .nh-float-zalo {
@@ -817,6 +926,101 @@
         font-weight: 800;
         font-size: 0.78rem;
         box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+        transition-property: transform, box-shadow;
+        transition-duration: 220ms;
+      }
+
+      [data-thm-isolate="domain"] .nh-float-call:hover,
+      [data-thm-isolate="domain"] .nh-float-fb:hover,
+      [data-thm-isolate="domain"] .nh-float-zalo:hover,
+      [data-thm-isolate="domain"] .nh-scroll-top:hover {
+        animation: none;
+        transform: scale(1.12);
+      }
+
+      [data-thm-isolate="domain"] .nh-scroll-top {
+        width: 50px;
+        height: 50px;
+        border-radius: 999px;
+        background-color: var(--nh-red);
+        color: var(--nh-surface);
+        border: 2px solid var(--nh-surface);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font: inherit;
+        font-weight: 800;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+        opacity: 0;
+        transform: translateY(16px);
+        pointer-events: none;
+        transition-property: opacity, transform, background-color;
+        transition-duration: 260ms;
+      }
+
+      [data-thm-isolate="domain"] .nh-scroll-top.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      /* MOBILE BOTTOM ACTION BAR (SHOWN ONLY ON MOBILE WHEN SCROLLED) */
+      [data-thm-isolate="domain"] .nh-mobile-bar {
+        display: none;
+      }
+
+      /* STAGGERED SCROLL REVEAL */
+      html.kv-reveal-ready [data-thm-isolate="domain"] .kv-reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition-property: opacity, transform;
+        transition-duration: 620ms;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      html.kv-reveal-ready [data-thm-isolate="domain"] .kv-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      html.kv-reveal-ready [data-thm-isolate="domain"] .nh-grid-4 > .kv-reveal:nth-child(4n + 2),
+      html.kv-reveal-ready [data-thm-isolate="domain"] .nh-offers-grid > .kv-reveal:nth-child(2) {
+        transition-delay: 80ms;
+      }
+
+      html.kv-reveal-ready [data-thm-isolate="domain"] .nh-grid-4 > .kv-reveal:nth-child(4n + 3),
+      html.kv-reveal-ready [data-thm-isolate="domain"] .nh-offers-grid > .kv-reveal:nth-child(3) {
+        transition-delay: 160ms;
+      }
+
+      html.kv-reveal-ready [data-thm-isolate="domain"] .nh-grid-4 > .kv-reveal:nth-child(4n + 4) {
+        transition-delay: 240ms;
+      }
+
+      @keyframes kv-pulse-gold {
+        0% {
+          box-shadow: 0 0 0 0 var(--nh-pulse-gold-a);
+        }
+        70% {
+          box-shadow: 0 0 0 11px var(--nh-pulse-gold-b);
+        }
+        100% {
+          box-shadow: 0 0 0 0 var(--nh-pulse-gold-b);
+        }
+      }
+
+      @keyframes kv-pulse-green {
+        0% {
+          box-shadow: 0 0 0 0 var(--nh-pulse-green-a);
+        }
+        70% {
+          box-shadow: 0 0 0 11px var(--nh-pulse-green-b);
+        }
+        100% {
+          box-shadow: 0 0 0 0 var(--nh-pulse-green-b);
+        }
       }
 
       /* SLIDE-OVER QUOTE DRAWER & MODALS */
@@ -994,8 +1198,52 @@
           padding: 22px 16px;
         }
         [data-thm-isolate="domain"] .nh-float-stack {
-          right: 10px;
-          bottom: 14px;
+          display: none;
+        }
+        [data-thm-isolate="domain"] .nh-footer {
+          padding-bottom: 92px;
+        }
+        [data-thm-isolate="domain"] .nh-mobile-bar.is-visible {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 46;
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 8px;
+          padding: 10px 12px;
+          background-color: var(--nh-surface);
+          border-top: 2px solid var(--nh-gold);
+          box-shadow: 0 -6px 20px rgba(43, 27, 23, 0.14);
+        }
+        [data-thm-isolate="domain"] .nh-mob-btn-call,
+        [data-thm-isolate="domain"] .nh-mob-btn-zalo,
+        [data-thm-isolate="domain"] .nh-mob-btn-cart {
+          min-height: 44px;
+          border-radius: 8px;
+          font: inherit;
+          font-size: 0.86rem;
+          font-weight: 800;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          border: 0;
+        }
+        [data-thm-isolate="domain"] .nh-mob-btn-call {
+          background-color: #15803D;
+          color: #FFFFFF;
+        }
+        [data-thm-isolate="domain"] .nh-mob-btn-zalo {
+          background-color: #0047B3;
+          color: #FFFFFF;
+        }
+        [data-thm-isolate="domain"] .nh-mob-btn-cart {
+          background-color: var(--nh-gold-bright);
+          background-image: linear-gradient(135deg, var(--nh-gold-bright) 0%, var(--nh-gold-amber) 100%);
+          color: var(--nh-gold-ink);
         }
       }
 
@@ -1007,6 +1255,10 @@
           animation-iteration-count: 1;
           transition-duration: 0.01ms;
           scroll-behavior: auto;
+        }
+        html.kv-reveal-ready [data-thm-isolate="domain"] .kv-reveal {
+          opacity: 1;
+          transform: none;
         }
       }
 
@@ -1055,19 +1307,19 @@
 
           <div class="nh-pedestal-row">
             <div class="nh-pedestal-card">
-              <img class="nh-pedestal-img" src="assets/card_set_an_khang.jpg" alt="Hộp Quà Vang Khởi Xuân 2027">
+              <div class="nh-pedestal-img-box"><img class="nh-pedestal-img" src="assets/card_set_an_khang.jpg" alt="Hộp Quà Vang Khởi Xuân 2027"></div>
               <span class="nh-pedestal-cap">Vang Dưới 15% ABV · 300K–700K</span>
             </div>
             <div class="nh-pedestal-card">
-              <img class="nh-pedestal-img" src="assets/card_set_thinh_vuong.jpg" alt="Hộp Gỗ & Da Thịnh Vượng 2027">
+              <div class="nh-pedestal-img-box"><img class="nh-pedestal-img" src="assets/card_set_thinh_vuong.jpg" alt="Hộp Gỗ & Da Thịnh Vượng 2027"></div>
               <span class="nh-pedestal-cap">Hộp Đôi Doanh Nghiệp · 700K–2TR</span>
             </div>
             <div class="nh-pedestal-card">
-              <img class="nh-pedestal-img" src="assets/card_set_hoang_gia.jpg" alt="Rương Quà Biếu VIP 2027">
+              <div class="nh-pedestal-img-box"><img class="nh-pedestal-img" src="assets/card_set_hoang_gia.jpg" alt="Rương Quà Biếu VIP 2027"></div>
               <span class="nh-pedestal-cap">Phân Khúc VIP · Trên 2TR – >3TR</span>
             </div>
             <div class="nh-pedestal-card">
-              <img class="nh-pedestal-img" src="assets/shelf_gourmet_tea_nuts.jpg" alt="Giỏ Quà Trà Hạt Không Cồn 0% ABV">
+              <div class="nh-pedestal-img-box"><img class="nh-pedestal-img" src="assets/shelf_gourmet_tea_nuts.jpg" alt="Giỏ Quà Trà Hạt Không Cồn 0% ABV"></div>
               <span class="nh-pedestal-cap">Giỏ Trà &amp; Hạt B2B · 0% Cồn</span>
             </div>
           </div>
@@ -1101,8 +1353,10 @@
             </div>
           </div>
 
-          <div class="nh-about-grid">
-            <img class="nh-about-photo" src="assets/hero_b2b_gift_hamper.jpg" alt="Trưng bày hộp quà Tết Kho Vang Nhập Khẩu 2027">
+          <div class="nh-about-grid kv-reveal">
+            <div class="nh-about-photo-wrap">
+              <img class="nh-about-photo" src="assets/hero_b2b_gift_hamper.jpg" alt="Trưng bày hộp quà Tết Kho Vang Nhập Khẩu 2027">
+            </div>
 
             <div class="nh-about-content">
               <h3 class="nh-about-h3">Quà Tết Kho Vang Nhập Khẩu 2027 — Trao gửi thịnh vượng, khởi đầu may mắn</h3>
@@ -1152,7 +1406,7 @@
           </div>
 
           <div class="nh-why-grid">
-            <div class="nh-why-col">
+            <div class="nh-why-col kv-reveal">
               <div class="nh-why-item">
                 <h3 class="nh-why-h4">1. Chuẩn vang nhập, giá tốt tận kho</h3>
                 <p class="nh-why-p">Cung cấp trực tiếp từ kho các dòng vang đỏ, vang trắng, vang nổ dưới 15 độ với mức giá cạnh tranh cho từng phân khúc.</p>
@@ -1171,7 +1425,7 @@
               </div>
             </div>
 
-            <div class="nh-why-col">
+            <div class="nh-why-col kv-reveal">
               <div class="nh-why-item">
                 <h3 class="nh-why-h4">5. Tư vấn chuyên nghiệp 1-1</h3>
                 <p class="nh-why-p">Đội ngũ hỗ trợ chọn vang hợp khẩu vị tiệc tất niên, quà biếu và tư vấn phối set ngay qua Zalo/Hotline.</p>
@@ -1230,7 +1484,7 @@
           </div>
 
           <div class="nh-grid-4">
-            <article class="nh-prod-card" data-wine-card data-budget="300-500">
+            <article class="nh-prod-card kv-reveal" data-wine-card data-budget="300-500">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-390" aria-label="Xem chi tiết Hộp Quà Vang Khởi Xuân">
                 <img class="nh-prod-img" src="assets/card_set_an_khang.jpg" alt="Hộp Quà Vang Khởi Xuân khung 300K đến 500K">
               </button>
@@ -1241,7 +1495,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-wine-card data-budget="300-500">
+            <article class="nh-prod-card kv-reveal" data-wine-card data-budget="300-500">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-460" aria-label="Xem chi tiết Set Vang Đỏ & Hạt Dinh Dưỡng">
                 <img class="nh-prod-img" src="assets/shelf_gourmet_tea_nuts.jpg" alt="Set Vang Đỏ và Hạt Dinh Dưỡng khung 300K đến 500K">
               </button>
@@ -1252,7 +1506,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-wine-card data-budget="500-700">
+            <article class="nh-prod-card kv-reveal" data-wine-card data-budget="500-700">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-620" aria-label="Xem chi tiết Hộp Quà Vang An Khang Tân Niên">
                 <img class="nh-prod-img" src="assets/card_set_an_khang.jpg" alt="Hộp Quà Vang An Khang Tân Niên khung 500K đến 700K">
               </button>
@@ -1263,7 +1517,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-wine-card data-budget="700-1000">
+            <article class="nh-prod-card kv-reveal" data-wine-card data-budget="700-1000">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-850" aria-label="Xem chi tiết Hộp Gỗ Đôi Vang Nhập Phúc Lộc">
                 <img class="nh-prod-img" src="assets/card_set_thinh_vuong.jpg" alt="Hộp Gỗ Đôi Vang Nhập Phúc Lộc khung 700K đến 1TR">
               </button>
@@ -1274,7 +1528,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-wine-card data-budget="1000-2000">
+            <article class="nh-prod-card kv-reveal" data-wine-card data-budget="1000-2000">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-1450" aria-label="Xem chi tiết Hộp Da Đôi Thịnh Vượng 2027">
                 <img class="nh-prod-img" src="assets/card_set_thinh_vuong.jpg" alt="Hộp Da Đôi Thịnh Vượng 2027 khung 1TR đến 2TR">
               </button>
@@ -1285,7 +1539,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-wine-card data-budget="1000-2000">
+            <article class="nh-prod-card kv-reveal" data-wine-card data-budget="1000-2000">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-1850" aria-label="Xem chi tiết Bộ Quà Vang Ý & Trà Hạt Cao Cấp">
                 <img class="nh-prod-img" src="assets/hero_b2b_gift_hamper.jpg" alt="Bộ Quà Vang Ý và Trà Hạt Cao Cấp khung 1TR đến 2TR">
               </button>
@@ -1296,7 +1550,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-wine-card data-budget="2000-3000">
+            <article class="nh-prod-card kv-reveal" data-wine-card data-budget="2000-3000">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-2550" aria-label="Xem chi tiết Rương Quà Vang Đối Tác Kim Cương">
                 <img class="nh-prod-img" src="assets/card_set_hoang_gia.jpg" alt="Rương Quà Vang Đối Tác Kim Cương khung 2TR đến 3TR">
               </button>
@@ -1307,7 +1561,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-wine-card data-budget="tren-3tr">
+            <article class="nh-prod-card kv-reveal" data-wine-card data-budget="tren-3tr">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-3650" aria-label="Xem chi tiết Bộ Sưu Tập Vang VIP Đinh Mùi 2027">
                 <img class="nh-prod-img" src="assets/card_set_hoang_gia.jpg" alt="Bộ Sưu Tập Vang VIP Đinh Mùi 2027 trên 3 triệu">
               </button>
@@ -1357,7 +1611,7 @@
           </div>
 
           <div class="nh-grid-4">
-            <article class="nh-prod-card" data-origin-card data-origin="y">
+            <article class="nh-prod-card kv-reveal" data-origin-card data-origin="y">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-y1" aria-label="Xem chi tiết Vang Đỏ Ý Puglia Primitivo">
                 <img class="nh-prod-img" src="assets/shelf_wine_collection.jpg" alt="Vang Đỏ Ý Puglia Primitivo">
               </button>
@@ -1368,7 +1622,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-origin-card data-origin="phap">
+            <article class="nh-prod-card kv-reveal" data-origin-card data-origin="phap">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-p1" aria-label="Xem chi tiết Hộp Quà Vang Pháp Bordeaux">
                 <img class="nh-prod-img" src="assets/card_set_an_khang.jpg" alt="Hộp Quà Vang Pháp Bordeaux">
               </button>
@@ -1379,7 +1633,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-origin-card data-origin="chile">
+            <article class="nh-prod-card kv-reveal" data-origin-card data-origin="chile">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-c1" aria-label="Xem chi tiết Vang Chile Reserva Tiệc Cuối Năm">
                 <img class="nh-prod-img" src="assets/card_set_thinh_vuong.jpg" alt="Vang Chile Reserva Tiệc Cuối Năm">
               </button>
@@ -1390,7 +1644,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-origin-card data-origin="uc">
+            <article class="nh-prod-card kv-reveal" data-origin-card data-origin="uc">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-u1" aria-label="Xem chi tiết Vang Úc Shiraz Nhập Khẩu">
                 <img class="nh-prod-img" src="assets/hero_b2b_gift_hamper.jpg" alt="Vang Úc Shiraz Nhập Khẩu">
               </button>
@@ -1401,7 +1655,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-origin-card data-origin="tbn">
+            <article class="nh-prod-card kv-reveal" data-origin-card data-origin="tbn">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-t1" aria-label="Xem chi tiết Vang Tây Ban Nha Tempranillo">
                 <img class="nh-prod-img" src="assets/shelf_wine_collection.jpg" alt="Vang Tây Ban Nha Tempranillo">
               </button>
@@ -1412,7 +1666,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-origin-card data-origin="vang-no">
+            <article class="nh-prod-card kv-reveal" data-origin-card data-origin="vang-no">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-n1" aria-label="Xem chi tiết Vang Nổ & Champagne Khai Tiệc">
                 <img class="nh-prod-img" src="assets/card_set_hoang_gia.jpg" alt="Vang Nổ và Champagne Khai Tiệc">
               </button>
@@ -1423,7 +1677,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-origin-card data-origin="y phap">
+            <article class="nh-prod-card kv-reveal" data-origin-card data-origin="y phap">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-y2" aria-label="Xem chi tiết Hộp Da Đôi Vang Ý & Pháp">
                 <img class="nh-prod-img" src="assets/card_set_thinh_vuong.jpg" alt="Hộp Da Đôi Vang Ý và Pháp">
               </button>
@@ -1434,7 +1688,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card" data-origin-card data-origin="chile uc">
+            <article class="nh-prod-card kv-reveal" data-origin-card data-origin="chile uc">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-c2" aria-label="Xem chi tiết Bộ Vang Tiệc Doanh Nghiệp Theo Thùng">
                 <img class="nh-prod-img" src="assets/card_set_an_khang.jpg" alt="Bộ Vang Tiệc Doanh Nghiệp Theo Thùng">
               </button>
@@ -1475,7 +1729,7 @@
           <p class="nh-sec-note">Dòng giỏ quà 0% cồn (Trà – Hạt – Bánh nhập khẩu) tặng nhân sự, công đoàn và đối tác quanh năm.</p>
 
           <div class="nh-grid-4">
-            <article class="nh-prod-card">
+            <article class="nh-prod-card kv-reveal">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="gq-1" aria-label="Xem chi tiết Giỏ Quà Sắc Xuân Không Cồn">
                 <img class="nh-prod-img" src="assets/shelf_gourmet_tea_nuts.jpg" alt="Giỏ Quà Sắc Xuân Không Cồn">
               </button>
@@ -1486,7 +1740,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card">
+            <article class="nh-prod-card kv-reveal">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="gq-2" aria-label="Xem chi tiết Hộp Quà Bánh Kẹo & Trà Nhập">
                 <img class="nh-prod-img" src="assets/card_set_an_khang.jpg" alt="Hộp Quà Bánh Kẹo và Trà Nhập">
               </button>
@@ -1497,7 +1751,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card">
+            <article class="nh-prod-card kv-reveal">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="gq-3" aria-label="Xem chi tiết Giỏ Quà Đoàn Viên 2027">
                 <img class="nh-prod-img" src="assets/hero_b2b_gift_hamper.jpg" alt="Giỏ Quà Đoàn Viên 2027">
               </button>
@@ -1508,7 +1762,7 @@
               </div>
             </article>
 
-            <article class="nh-prod-card">
+            <article class="nh-prod-card kv-reveal">
               <button type="button" class="nh-prod-img-btn" data-quickview-id="gq-4" aria-label="Xem chi tiết Hộp Quà Thiết Kế Riêng Theo Ngân Sách">
                 <img class="nh-prod-img" src="assets/card_set_thinh_vuong.jpg" alt="Hộp Quà Thiết Kế Riêng Theo Ngân Sách">
               </button>
@@ -1548,15 +1802,15 @@
           </div>
 
           <div class="nh-offers-grid">
-            <article class="nh-offer-card">
+            <article class="nh-offer-card kv-reveal">
               <h3 class="nh-offer-h3">Giá Tốt Tận Kho</h3>
               <p class="nh-why-p">Ưu đãi chiết khấu linh hoạt dành cho doanh nghiệp, đối tác đặt số lượng lớn và đặt sớm mùa Tết 2027.</p>
             </article>
-            <article class="nh-offer-card">
+            <article class="nh-offer-card kv-reveal">
               <h3 class="nh-offer-h3">Hỗ Trợ In Logo</h3>
               <p class="nh-why-p">Đồng bộ dấu ấn thương hiệu doanh nghiệp lên hộp quà, túi xách và tem chúc Tết theo từng phân khúc.</p>
             </article>
-            <article class="nh-offer-card">
+            <article class="nh-offer-card kv-reveal">
               <h3 class="nh-offer-h3">Tặng Thiệp Chúc Tết</h3>
               <p class="nh-why-p">Hỗ trợ thiết kế thiệp chúc Tết trang trọng đính kèm từng hộp quà gửi tới đối tác và khách hàng.</p>
             </article>
@@ -1567,7 +1821,7 @@
       <!-- 8. DẢI LIÊN HỆ CATALOGUE VIP 1-1 QUA ZALO -->
       <section class="nh-sec" aria-label="Nhận Catalogue VIP trực tiếp qua Zalo">
         <div class="nh-container">
-          <div class="nh-vip-strip">
+          <div class="nh-vip-strip kv-reveal">
             <div style="max-width: 660px;">
               <h2 class="nh-vip-title">Nhận Catalogue Quà Biếu VIP &amp; Bảng Giá Chiết Khấu Riêng 1-1</h2>
               <p style="margin: 0; color: var(--nh-hero-sub);">Nhắn trực tiếp qua Zalo hoặc gọi Hotline Kho Vang Nhập Khẩu để nhận file ảnh thực tế và tư vấn phối hộp quà phù hợp ngân sách.</p>
@@ -1618,7 +1872,7 @@
               </div>
             </div>
 
-            <form id="kv3-quote-form" class="nh-form-contact">
+            <form id="kv3-quote-form" class="nh-form-contact kv-reveal">
               <div class="nh-form-2col">
                 <div>
                   <label class="nh-label" for="kv3-name">Họ và tên</label>
@@ -1694,9 +1948,19 @@
 
     <!-- FLOATING ACTION STACK -->
     <div class="nh-float-stack" aria-label="Nút liên hệ nổi góc màn hình">
+      <button type="button" id="kv3-scroll-top" class="nh-scroll-top" aria-label="Lên đầu trang">▲</button>
       <a class="nh-float-call" href="tel:0973839632" aria-label="Gọi Hotline 0973 839 632">Gọi</a>
       <a class="nh-float-fb" href="https://www.facebook.com/khovangnhapkhau.vn" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Facebook Kho Vang Nhập Khẩu">FB</a>
       <a class="nh-float-zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Zalo 0973 839 632">Zalo</a>
+    </div>
+
+    <!-- MOBILE BOTTOM ACTION BAR (SHOWN WHEN SCROLLED ON MOBILE) -->
+    <div id="kv3-mobile-bar" class="nh-mobile-bar" aria-label="Thanh thao tác nhanh trên di động">
+      <a class="nh-mob-btn-call" href="tel:0973839632">Gọi 0973 839 632</a>
+      <a class="nh-mob-btn-zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+      <button type="button" id="kv3-mob-cart-btn" class="nh-mob-btn-cart" aria-label="Mở giỏ báo giá trên di động">
+        <span>Giỏ (</span><span id="kv3-mobile-cart-count">0</span><span>)</span>
+      </button>
     </div>
 
     <!-- SLIDE-OVER B2B QUOTE DRAWER -->
@@ -1712,8 +1976,22 @@
 
         <div class="nh-drawer-foot">
           <button type="button" id="kv3-drawer-to-form" class="nh-btn-red">Chuyển danh sách xuống Form</button>
-          <a class="nh-btn-gold" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Gửi nhanh qua Zalo</a>
+          <a id="kv3-drawer-zalo" class="nh-btn-gold" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Gửi nhanh qua Zalo</a>
         </div>
+      </div>
+    </div>
+
+    <!-- FORM SUCCESS CONFIRMATION MODAL -->
+    <div id="kv3-success-modal" class="nh-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kv3-success-title" hidden>
+      <div class="nh-modal-card" style="text-align: center; justify-items: center;">
+        <h2 id="kv3-success-title" class="nh-about-h3">Đã ghi nhận yêu cầu báo giá</h2>
+        <p id="kv3-success-desc" class="nh-why-p"></p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+          <a id="kv3-success-zalo" class="nh-btn-gold" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Mở Zalo gửi ngay danh sách này</a>
+          <button type="button" id="kv3-success-copy" class="nh-btn-outline-warm">Sao chép nội dung báo giá</button>
+          <button type="button" id="kv3-success-close" class="nh-btn-red">Đóng</button>
+        </div>
+        <p id="kv3-copy-note" class="nh-why-p" aria-live="polite"></p>
       </div>
     </div>
 
