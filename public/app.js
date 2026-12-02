@@ -262,6 +262,11 @@
     var mobCountBadge = document.getElementById("kv3-mobile-cart-count");
     if (mobCountBadge) mobCountBadge.textContent = String(totalQty);
 
+    var summaryInput = document.getElementById("kv3-chosen-summary");
+    if (summaryInput) {
+      summaryInput.value = buildItemsSummaryText();
+    }
+
     var listText = buildOmnichannelText("");
     var zaloLinks = document.querySelectorAll('[data-omnichannel="zalo"]');
     for (var z = 0; z < zaloLinks.length; z += 1) {
@@ -272,11 +277,6 @@
         zl.setAttribute("data-base-url", baseUrl);
         zl.href = baseUrl + "?text=" + encodeURIComponent(listText);
       }
-    }
-
-    var summaryInput = document.getElementById("kv3-chosen-summary");
-    if (summaryInput) {
-      summaryInput.value = buildItemsSummaryText();
     }
 
     var pickButtons = document.querySelectorAll("[data-pick-id]");
