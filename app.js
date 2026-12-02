@@ -543,16 +543,62 @@
       }
     }
 
+    var pinnedHead = document.getElementById("kv3-pinned-head");
     var scrollTopBtn = document.getElementById("kv3-scroll-top");
+    var scrollRing = document.getElementById("kv3-scroll-ring");
     var mobileBar = document.getElementById("kv3-mobile-bar");
+    var navLinks = document.querySelectorAll(".nh-top-link[href^='#']");
+    var RING_CIRC = 138.23;
+
+    var spyTargets = [];
+    for (var n = 0; n < navLinks.length; n++) {
+      var href = navLinks[n].getAttribute("href");
+      var secEl = href ? document.querySelector(href) : null;
+      if (secEl) {
+        spyTargets.push({ link: navLinks[n], el: secEl });
+      }
+      navLinks[n].addEventListener("click", function (ev) {
+        var targetSel = ev.currentTarget.getAttribute("href");
+        var targetSec = targetSel ? document.querySelector(targetSel) : null;
+        if (!targetSec) return;
+        ev.preventDefault();
+        var headH = pinnedHead ? pinnedHead.getBoundingClientRect().height : 78;
+        var topPos = targetSec.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - headH - 8;
+        window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
+      });
+    }
 
     function onScroll() {
       var y = window.scrollY || window.pageYOffset || 0;
+      var docEl = document.documentElement;
+      var maxScroll = Math.max(1, (docEl.scrollHeight || 1) - (window.innerHeight || 900));
+      var ratio = Math.min(1, Math.max(0, y / maxScroll));
+
+      if (pinnedHead) {
+        pinnedHead.classList.toggle("is-scrolled", y > 24);
+      }
       if (scrollTopBtn) {
-        scrollTopBtn.classList.toggle("is-visible", y > 360);
+        scrollTopBtn.classList.toggle("is-visible", y > 180);
+      }
+      if (scrollRing) {
+        scrollRing.style.strokeDashoffset = (RING_CIRC * (1 - ratio)).toFixed(2);
       }
       if (mobileBar) {
         mobileBar.classList.toggle("is-visible", y > 260);
+      }
+
+      if (spyTargets.length > 0) {
+        var activeIdx = -1;
+        var probeY = y + (pinnedHead ? pinnedHead.getBoundingClientRect().height : 80) + 120;
+        for (var s = 0; s < spyTargets.length; s++) {
+          var absTop = spyTargets[s].el.getBoundingClientRect().top + y;
+          if (probeY >= absTop) {
+            activeIdx = s;
+          }
+        }
+        for (var s2 = 0; s2 < spyTargets.length; s2++) {
+          spyTargets[s2].link.classList.toggle("is-active", s2 === activeIdx);
+        }
       }
     }
 
