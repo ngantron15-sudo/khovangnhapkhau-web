@@ -844,12 +844,25 @@
       }
       navLinks[n].addEventListener("click", function (ev) {
         var targetSel = ev.currentTarget.getAttribute("href");
+        if (targetSel === "#dau-trang") {
+          ev.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
         var targetSec = targetSel ? document.querySelector(targetSel) : null;
         if (!targetSec) return;
         ev.preventDefault();
         var headH = pinnedHead ? pinnedHead.getBoundingClientRect().height : 78;
         var topPos = targetSec.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - headH - 8;
         window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
+      });
+    }
+
+    var brandLink = document.querySelector(".nh-brand-link[href='#dau-trang']");
+    if (brandLink) {
+      brandLink.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
 

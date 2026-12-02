@@ -211,7 +211,7 @@
       [data-thm-isolate="domain"] .nh-top-nav {
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 16px;
       }
 
       [data-thm-isolate="domain"] .nh-top-link {
@@ -222,9 +222,17 @@
         min-height: 40px;
         display: inline-flex;
         align-items: center;
+        gap: 5px;
+        white-space: nowrap;
         border-bottom: 2px solid transparent;
         transition-property: color, border-color;
         transition-duration: 180ms;
+      }
+
+      [data-thm-isolate="domain"] .nh-nav-home-ico {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
       }
 
       [data-thm-isolate="domain"] .nh-top-link:hover,
@@ -1565,6 +1573,12 @@
           </a>
 
           <nav class="nh-top-nav" aria-label="Điều hướng chính">
+            <a id="kv3-nav-home" class="nh-top-link is-active" href="#dau-trang" aria-label="Về đầu trang chủ">
+              <svg class="nh-nav-home-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M12 3.2l9 7.6-1.3 1.5-1.7-1.4V20a1 1 0 0 1-1 1h-4.5v-5.5h-3V21H5a1 1 0 0 1-1-1v-9.1l-1.7 1.4L1 10.8l9-7.6a1.5 1.5 0 0 1 2 0z" />
+              </svg>
+              <span>Trang chủ</span>
+            </a>
             <a class="nh-top-link" href="#ve-kvnk">Giới thiệu</a>
             <a class="nh-top-link" href="#qua-tet-vang">Quà Tết Vang</a>
             <a class="nh-top-link" href="#vang-xuat-xu">Vang Xuất Xứ</a>
