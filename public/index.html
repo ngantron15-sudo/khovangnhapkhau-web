@@ -36,6 +36,11 @@
         --nh-pulse-gold-b: rgba(255, 215, 0, 0);
         --nh-pulse-green-a: rgba(21, 128, 61, 0.55);
         --nh-pulse-green-b: rgba(21, 128, 61, 0);
+        --nh-zalo-bg: #0057C2;
+        --nh-zalo-hover: #004499;
+        --nh-msg-bg: #0066DA;
+        --nh-msg-hover: #0050AD;
+        --nh-toast-bg: #1F140E;
       }
 
       [data-thm-isolate="domain"] {
@@ -63,6 +68,11 @@
         --nh-pulse-gold-b: rgba(255, 215, 0, 0);
         --nh-pulse-green-a: rgba(21, 128, 61, 0.55);
         --nh-pulse-green-b: rgba(21, 128, 61, 0);
+        --nh-zalo-bg: #0057C2;
+        --nh-zalo-hover: #004499;
+        --nh-msg-bg: #0066DA;
+        --nh-msg-hover: #0050AD;
+        --nh-toast-bg: #1F140E;
       }
     }
 
@@ -1271,6 +1281,104 @@
         cursor: pointer;
       }
 
+      [data-thm-isolate="domain"] .nh-qty-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      [data-thm-isolate="domain"] .nh-qty-btn {
+        min-width: 30px;
+        min-height: 28px;
+        padding: 0 8px;
+        border-radius: 6px;
+        border: 1px solid var(--nh-border-gold);
+        background-color: var(--nh-surface);
+        color: var(--nh-ink);
+        font-weight: 800;
+        font-size: 0.95rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      [data-thm-isolate="domain"] .nh-qty-btn:hover {
+        background-color: var(--nh-gold-bright);
+      }
+
+      [data-thm-isolate="domain"] .nh-qty-val {
+        min-width: 24px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--nh-heading);
+      }
+
+      [data-thm-isolate="domain"] .nh-btn-zalo,
+      [data-thm-isolate="domain"] .nh-btn-msg {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 11px 18px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        color: var(--nh-surface);
+        font-weight: 700;
+        font-size: 0.94rem;
+        text-decoration: none;
+        cursor: pointer;
+        text-align: center;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      [data-thm-isolate="domain"] .nh-btn-zalo {
+        background-color: var(--nh-zalo-bg);
+      }
+
+      [data-thm-isolate="domain"] .nh-btn-zalo:hover {
+        background-color: var(--nh-zalo-hover);
+      }
+
+      [data-thm-isolate="domain"] .nh-btn-msg {
+        background-color: var(--nh-msg-bg);
+      }
+
+      [data-thm-isolate="domain"] .nh-btn-msg:hover {
+        background-color: var(--nh-msg-hover);
+      }
+
+      [data-thm-isolate="domain"] .nh-quote-code-badge {
+        display: inline-block;
+        margin: 0;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background-color: var(--nh-canvas);
+        border: 1px solid var(--nh-border-gold);
+        color: var(--nh-red-dark-wcag);
+        font-weight: 800;
+        font-size: 0.95rem;
+      }
+
+      [data-thm-isolate="domain"] .nh-toast {
+        position: fixed;
+        left: 50%;
+        bottom: 26px;
+        transform: translateX(-50%);
+        z-index: 95;
+        background-color: var(--nh-toast-bg);
+        color: var(--nh-surface);
+        padding: 12px 18px;
+        border-radius: 12px;
+        border: 1px solid var(--nh-gold);
+        font-size: 0.9rem;
+        font-weight: 600;
+        max-width: 92vw;
+        text-align: center;
+        box-shadow: var(--nh-shadow-hover);
+      }
+
       [data-thm-isolate="domain"] .nh-modal-backdrop {
         position: fixed;
         inset: 0;
@@ -2002,7 +2110,7 @@
               <p style="margin: 0; color: var(--nh-hero-sub);">Nhắn trực tiếp qua Zalo hoặc gọi Hotline Kho Vang Nhập Khẩu để nhận file ảnh thực tế và tư vấn phối hộp quà phù hợp ngân sách.</p>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-              <a class="nh-btn-gold" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Nhắn Zalo: 0973 839 632</a>
+              <a id="kv3-vip-zalo" class="nh-btn-gold" data-omnichannel="zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Nhắn Zalo: 0973 839 632</a>
               <a class="nh-btn-outline-light" href="tel:0963636162">Gọi: 096 363 61 62</a>
             </div>
           </div>
@@ -2043,7 +2151,8 @@
               <p class="nh-why-p"><strong>Fanpage:</strong> facebook.com/khovangnhapkhau.vn</p>
               <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
                 <button type="button" id="kv3-open-drawer-inline" class="nh-btn-outline-warm">Mở giỏ mẫu đã chọn</button>
-                <a class="nh-btn-red" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Nhắn Zalo Ngay</a>
+                <a id="kv3-inline-zalo" class="nh-btn-zalo" data-omnichannel="zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Nhắn Zalo Ngay</a>
+                <a id="kv3-inline-msg" class="nh-btn-msg" data-omnichannel="messenger" href="https://m.me/khovangnhapkhau.vn" target="_blank" rel="noopener noreferrer">Nhắn Messenger</a>
               </div>
             </div>
 
@@ -2165,14 +2274,14 @@
         </div>
       </div>
 
-      <a class="nh-float-fb" href="https://www.facebook.com/khovangnhapkhau.vn" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Messenger Facebook Kho Vang Nhập Khẩu">
+      <a id="kv3-float-msg" class="nh-float-fb" data-omnichannel="messenger" href="https://m.me/khovangnhapkhau.vn" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Messenger Facebook Kho Vang Nhập Khẩu">
         <svg class="nh-float-svg" viewBox="0 0 36 36" aria-hidden="true">
           <circle class="nh-ico-msg-bg" cx="18" cy="18" r="17" />
           <path class="nh-ico-white" d="M18 9.2c-5.2 0-9.3 3.9-9.3 8.8 0 2.8 1.4 5.3 3.5 6.9v3.3l3.2-1.8c.8.2 1.7.4 2.6.4 5.2 0 9.3-3.9 9.3-8.8s-4.1-8.8-9.3-8.8zm.9 11.8l-2.4-2.5-4.6 2.5 5.1-5.4 2.4 2.5 4.5-2.5-5 5.4z" />
         </svg>
       </a>
 
-      <a class="nh-float-zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Zalo 0973 839 632">
+      <a id="kv3-float-zalo" class="nh-float-zalo" data-omnichannel="zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Zalo 0973 839 632">
         <svg class="nh-float-svg" viewBox="0 0 36 36" aria-hidden="true">
           <circle class="nh-ico-zalo-bg" cx="18" cy="18" r="17" />
           <path class="nh-ico-white" d="M18 8.8c-5.5 0-9.9 3.9-9.9 8.7 0 2.6 1.3 5 3.4 6.6-.2 1.1-.8 2.4-1.5 3.3 1.6-.1 3.3-.7 4.4-1.5 1.1.3 2.3.5 3.6.5 5.5 0 9.9-3.9 9.9-8.8S23.5 8.8 18 8.8z" />
@@ -2206,11 +2315,13 @@
     <!-- MOBILE BOTTOM ACTION BAR (SHOWN WHEN SCROLLED ON MOBILE) -->
     <div id="kv3-mobile-bar" class="nh-mobile-bar" aria-label="Thanh thao tác nhanh trên di động">
       <button type="button" id="kv3-mob-hotline-btn" class="nh-mob-btn-call" aria-expanded="false" aria-controls="kv3-mobile-hotline-sheet" aria-label="Mở danh sách 2 số Hotline">Hotline (2 số)</button>
-      <a class="nh-mob-btn-zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+      <a id="kv3-mob-zalo" class="nh-mob-btn-zalo" data-omnichannel="zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
       <button type="button" id="kv3-mob-cart-btn" class="nh-mob-btn-cart" aria-label="Mở giỏ báo giá trên di động">
         <span>Giỏ (</span><span id="kv3-mobile-cart-count">0</span><span>)</span>
       </button>
     </div>
+
+    <div id="kv3-toast" class="nh-toast" role="status" aria-live="polite" hidden></div>
 
     <!-- SLIDE-OVER B2B QUOTE DRAWER -->
     <div id="kv3-drawer" class="nh-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="kv3-drawer-title" hidden>
@@ -2224,8 +2335,9 @@
         </div>
 
         <div class="nh-drawer-foot">
+          <a id="kv3-drawer-zalo" class="nh-btn-zalo" data-omnichannel="zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Gửi &amp; Lưu qua Zalo (0973 839 632)</a>
+          <a id="kv3-drawer-msg" class="nh-btn-msg" data-omnichannel="messenger" href="https://m.me/khovangnhapkhau.vn" target="_blank" rel="noopener noreferrer">Copy &amp; Nhắn Messenger FB</a>
           <button type="button" id="kv3-drawer-to-form" class="nh-btn-red">Chuyển danh sách xuống Form</button>
-          <a id="kv3-drawer-zalo" class="nh-btn-gold" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Gửi nhanh qua Zalo</a>
         </div>
       </div>
     </div>
@@ -2234,9 +2346,11 @@
     <div id="kv3-success-modal" class="nh-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kv3-success-title" hidden>
       <div class="nh-modal-card" style="text-align: center; justify-items: center;">
         <h2 id="kv3-success-title" class="nh-about-h3">Đã ghi nhận yêu cầu báo giá</h2>
+        <p id="kv3-success-code" class="nh-quote-code-badge" hidden></p>
         <p id="kv3-success-desc" class="nh-why-p"></p>
         <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
-          <a id="kv3-success-zalo" class="nh-btn-gold" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Mở Zalo gửi ngay danh sách này</a>
+          <a id="kv3-success-zalo" class="nh-btn-zalo" data-omnichannel="zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Mở Zalo gửi ngay</a>
+          <a id="kv3-success-msg" class="nh-btn-msg" data-omnichannel="messenger" href="https://m.me/khovangnhapkhau.vn" target="_blank" rel="noopener noreferrer">Mở Messenger &amp; Dán</a>
           <button type="button" id="kv3-success-copy" class="nh-btn-outline-warm">Sao chép nội dung báo giá</button>
           <button type="button" id="kv3-success-close" class="nh-btn-red">Đóng</button>
         </div>

@@ -129,45 +129,154 @@
 
   var picks = [];
   var currentQuickViewId = "";
+  var lastSubmittedMessage = "";
+  var formIdempotencyKey = "";
+  var toastTimer = null;
+
+  function makeIdempotencyKey(prefix) {
+    return (prefix || "kvnk") + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+  }
+
+  function normalizePickItem(raw) {
+    var qtyNum = Number(raw && raw.qty);
+    var safeQty = Number.isFinite(qtyNum) && qtyNum >= 1 ? Math.min(999, Math.round(qtyNum)) : 1;
+    return {
+      id: String((raw && raw.id) || ""),
+      name: String((raw && raw.name) || ""),
+      price: String((raw && raw.price) || ""),
+      img: String((raw && raw.img) || ""),
+      qty: safeQty
+    };
+  }
 
   function loadPicks() {
     try {
       var raw = window.localStorage.getItem(STORAGE_PICKS_KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) picks = parsed;
+        if (Array.isArray(parsed)) {
+          picks = parsed.filter(function (it) { return it && it.id; }).map(normalizePickItem);
+        }
       }
     } catch (_) {}
   }
 
   function savePicks() {
+    formIdempotencyKey = "";
     try {
       window.localStorage.setItem(STORAGE_PICKS_KEY, JSON.stringify(picks));
     } catch (_) {}
   }
 
+  function getTotalPickQty() {
+    var total = 0;
+    for (var i = 0; i < picks.length; i += 1) {
+      total += picks[i].qty || 1;
+    }
+    return total;
+  }
+
+  function buildItemsSummaryText() {
+    if (picks.length === 0) {
+      return "Chưa chọn mẫu cụ thể — cần tư vấn theo 6 khung giá";
+    }
+    return picks.map(function (p) {
+      return p.name + (p.price ? " (" + p.price + ")" : "") + " x" + (p.qty || 1);
+    }).join(" | ");
+  }
+
+  function buildOmnichannelText(quoteCode) {
+    var name = ((document.getElementById("kv3-name") || {}).value || "").trim();
+    var phone = ((document.getElementById("kv3-phone") || {}).value || "").trim();
+    var company = ((document.getElementById("kv3-company") || {}).value || "").trim();
+    var qty = ((document.getElementById("kv3-qty") || {}).value || "").trim();
+    var chosen = ((document.getElementById("kv3-chosen-summary") || {}).value || "").trim() || buildItemsSummaryText();
+    var parts = ["Chào Kho Vang Nhập Khẩu"];
+    if (quoteCode) parts.push("[Mã: " + quoteCode + "]");
+    if (name || phone) {
+      parts.push("tôi là " + (name || "Khách hàng") + (phone ? " (" + phone + ")" : ""));
+    } else {
+      parts.push("tôi cần tư vấn báo giá quà Tết 2027");
+    }
+    if (company) parts.push("đơn vị: " + company);
+    if (qty) parts.push("số lượng dự kiến: " + qty);
+    if (picks.length > 0) {
+      parts.push("danh sách mẫu (" + getTotalPickQty() + " hộp/giỏ): " + chosen);
+    } else {
+      parts.push("nhu cầu: " + chosen);
+    }
+    return parts.join(", ") + ".";
+  }
+
+  function showToast(msg) {
+    var toastEl = document.getElementById("kv3-toast");
+    if (!toastEl || !msg) return;
+    toastEl.textContent = msg;
+    toastEl.removeAttribute("hidden");
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toastEl.setAttribute("hidden", "hidden");
+    }, 3600);
+  }
+
+  function copyTextSafe(text, onDone) {
+    var val = String(text || "");
+    if (!val) {
+      if (onDone) onDone(false);
+      return;
+    }
+    function legacyCopy() {
+      var ok = false;
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = val;
+        ta.setAttribute("readonly", "readonly");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (_) {
+        ok = false;
+      }
+      if (onDone) onDone(ok);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(function () {
+        if (onDone) onDone(true);
+      }).catch(function () {
+        legacyCopy();
+      });
+    } else {
+      legacyCopy();
+    }
+  }
+
   function syncPicksUI() {
+    var totalQty = getTotalPickQty();
     var countBadge = document.getElementById("kv3-cart-count");
-    if (countBadge) countBadge.textContent = String(picks.length);
+    if (countBadge) countBadge.textContent = String(totalQty);
 
     var mobCountBadge = document.getElementById("kv3-mobile-cart-count");
-    if (mobCountBadge) mobCountBadge.textContent = String(picks.length);
+    if (mobCountBadge) mobCountBadge.textContent = String(totalQty);
 
-    var drawerZalo = document.getElementById("kv3-drawer-zalo");
-    if (drawerZalo) {
-      var baseDrawerUrl = drawerZalo.getAttribute("data-base-url") || drawerZalo.href.split("?")[0];
-      drawerZalo.setAttribute("data-base-url", baseDrawerUrl);
-      var listText = picks.length > 0
-        ? "Chào Kho Vang Nhập Khẩu, tôi cần báo giá các mẫu: " + picks.map(function (p) { return p.name; }).join(", ")
-        : "Chào Kho Vang Nhập Khẩu, tôi cần tư vấn báo giá hộp quà Tết 2027.";
-      drawerZalo.href = baseDrawerUrl + "?text=" + encodeURIComponent(listText);
+    var listText = buildOmnichannelText("");
+    var zaloLinks = document.querySelectorAll('[data-omnichannel="zalo"]');
+    for (var z = 0; z < zaloLinks.length; z += 1) {
+      var zl = zaloLinks[z];
+      if (zl.id === "kv3-success-zalo" && lastSubmittedMessage) continue;
+      var baseUrl = zl.getAttribute("data-base-url") || (zl.href ? zl.href.split("?")[0] : "");
+      if (baseUrl) {
+        zl.setAttribute("data-base-url", baseUrl);
+        zl.href = baseUrl + "?text=" + encodeURIComponent(listText);
+      }
     }
 
     var summaryInput = document.getElementById("kv3-chosen-summary");
     if (summaryInput) {
-      summaryInput.value = picks.length > 0
-        ? picks.map(function (p) { return p.name; }).join(" | ")
-        : "Chưa chọn mẫu cụ thể — cần tư vấn theo 6 khung giá";
+      summaryInput.value = buildItemsSummaryText();
     }
 
     var pickButtons = document.querySelectorAll("[data-pick-id]");
@@ -223,8 +332,46 @@
         price.className = "nh-prod-price";
         price.style.fontSize = "0.95rem";
 
+        var qtyRow = document.createElement("div");
+        qtyRow.className = "nh-qty-row";
+
+        var decBtn = document.createElement("button");
+        decBtn.type = "button";
+        decBtn.className = "nh-qty-btn";
+        decBtn.textContent = "-";
+        decBtn.setAttribute("aria-label", "Giảm số lượng " + item.name);
+        decBtn.addEventListener("click", function () {
+          if ((item.qty || 1) > 1) {
+            item.qty = (item.qty || 1) - 1;
+            savePicks();
+            syncPicksUI();
+          }
+        });
+
+        var qtyVal = document.createElement("span");
+        qtyVal.className = "nh-qty-val";
+        qtyVal.textContent = String(item.qty || 1);
+
+        var incBtn = document.createElement("button");
+        incBtn.type = "button";
+        incBtn.className = "nh-qty-btn";
+        incBtn.textContent = "+";
+        incBtn.setAttribute("aria-label", "Tăng số lượng " + item.name);
+        incBtn.addEventListener("click", function () {
+          if ((item.qty || 1) < 999) {
+            item.qty = (item.qty || 1) + 1;
+            savePicks();
+            syncPicksUI();
+          }
+        });
+
+        qtyRow.appendChild(decBtn);
+        qtyRow.appendChild(qtyVal);
+        qtyRow.appendChild(incBtn);
+
         info.appendChild(title);
         info.appendChild(price);
+        info.appendChild(qtyRow);
 
         var rmBtn = document.createElement("button");
         rmBtn.type = "button";
@@ -250,7 +397,7 @@
     if (exists) {
       picks = picks.filter(function (p) { return p.id !== itemObj.id; });
     } else {
-      picks.push(itemObj);
+      picks.push(normalizePickItem(itemObj));
     }
     savePicks();
     syncPicksUI();
@@ -352,12 +499,13 @@
       qvPick.addEventListener("click", function () {
         var data = QUICKVIEW_DATA[currentQuickViewId];
         if (data && !picks.some(function (p) { return p.id === currentQuickViewId; })) {
-          picks.push({
+          picks.push(normalizePickItem({
             id: currentQuickViewId,
             name: data.title,
             price: data.price,
-            img: data.img
-          });
+            img: data.img,
+            qty: 1
+          }));
           savePicks();
           syncPicksUI();
         }
@@ -445,16 +593,45 @@
     var clearBtn = document.getElementById("kv3-clear-list");
     var feedback = document.getElementById("kv3-form-feedback");
     var successModal = document.getElementById("kv3-success-modal");
+    var successCode = document.getElementById("kv3-success-code");
     var successDesc = document.getElementById("kv3-success-desc");
     var successZalo = document.getElementById("kv3-success-zalo");
+    var successMsg = document.getElementById("kv3-success-msg");
     var successCopy = document.getElementById("kv3-success-copy");
     var successClose = document.getElementById("kv3-success-close");
     var copyNote = document.getElementById("kv3-copy-note");
     var lastMessage = "";
+    var isSubmitting = false;
+
+    function buildPayload(channel, idempKey) {
+      var name = ((document.getElementById("kv3-name") || {}).value || "").trim();
+      var phone = ((document.getElementById("kv3-phone") || {}).value || "").trim();
+      var company = ((document.getElementById("kv3-company") || {}).value || "").trim();
+      var qty = ((document.getElementById("kv3-qty") || {}).value || "").trim();
+      var chosen = ((document.getElementById("kv3-chosen-summary") || {}).value || "").trim() || buildItemsSummaryText();
+      return {
+        channel: channel,
+        customer_name: name,
+        phone: phone,
+        company: company,
+        estimated_qty: qty,
+        items: picks.map(function (p) {
+          return { id: p.id, name: p.name, price: p.price, qty: p.qty || 1 };
+        }),
+        items_summary: chosen,
+        idempotency_key: idempKey || makeIdempotencyKey(channel)
+      };
+    }
+
+    function isValidVnPhone(raw) {
+      var digits = String(raw || "").replace(/[\s.\-+()]/g, "");
+      return /^(0|84)\d{8,10}$/.test(digits);
+    }
 
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
         picks = [];
+        lastSubmittedMessage = "";
         savePicks();
         syncPicksUI();
         if (feedback) feedback.textContent = "Đã xóa danh sách mẫu đã chọn.";
@@ -462,46 +639,154 @@
     }
 
     if (form) {
+      form.addEventListener("input", function () {
+        formIdempotencyKey = "";
+      });
+
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        var name = ((document.getElementById("kv3-name") || {}).value || "").trim();
-        var phone = ((document.getElementById("kv3-phone") || {}).value || "").trim();
-        var company = ((document.getElementById("kv3-company") || {}).value || "").trim();
-        var qty = ((document.getElementById("kv3-qty") || {}).value || "").trim();
-        var chosen = ((document.getElementById("kv3-chosen-summary") || {}).value || "").trim();
+        if (isSubmitting) return;
 
-        lastMessage = "Chào Kho Vang Nhập Khẩu, tôi là " + name + " (" + phone + ")" +
-          (company ? ", đơn vị: " + company : "") +
-          (qty ? ", số lượng: " + qty : "") +
-          ". Mẫu quan tâm: " + chosen;
+        var nameInput = document.getElementById("kv3-name");
+        var phoneInput = document.getElementById("kv3-phone");
+        var name = ((nameInput || {}).value || "").trim();
+        var phone = ((phoneInput || {}).value || "").trim();
+        var submitBtn = form.querySelector('button[type="submit"]');
 
-        if (feedback) {
-          feedback.textContent = "Đã ghi nhận yêu cầu của " + name + " (" + phone + "). Chuyên viên Kho Vang Nhập Khẩu sẽ liên hệ qua Hotline/Zalo 0973 839 632.";
+        if (!name) {
+          if (feedback) feedback.textContent = "Vui lòng nhập họ tên người liên hệ.";
+          if (nameInput) nameInput.focus();
+          return;
         }
-        if (successDesc) {
-          successDesc.textContent = "Cảm ơn " + name + " (" + phone + "). Bấm nút bên dưới để mở Zalo gửi nhanh danh sách tới Hotline 0973 839 632.";
+        if (!isValidVnPhone(phone)) {
+          if (feedback) feedback.textContent = "Số điện thoại chưa đúng định dạng Việt Nam (9-12 chữ số, bắt đầu bằng 0 hoặc 84).";
+          if (phoneInput) phoneInput.focus();
+          return;
         }
-        if (successZalo) {
-          var baseSuccessUrl = successZalo.getAttribute("data-base-url") || successZalo.href.split("?")[0];
-          successZalo.setAttribute("data-base-url", baseSuccessUrl);
-          successZalo.href = baseSuccessUrl + "?text=" + encodeURIComponent(lastMessage);
+
+        if (!formIdempotencyKey) {
+          formIdempotencyKey = makeIdempotencyKey("form");
         }
-        if (copyNote) copyNote.textContent = "";
-        if (successModal) successModal.removeAttribute("hidden");
+        var payload = buildPayload("form", formIdempotencyKey);
+        isSubmitting = true;
+        if (submitBtn) submitBtn.disabled = true;
+        if (feedback) feedback.textContent = "Đang lưu yêu cầu báo giá lên hệ thống...";
+
+        function finishModal(quoteCode, savedOk) {
+          isSubmitting = false;
+          if (submitBtn) submitBtn.disabled = false;
+          lastMessage = buildOmnichannelText(quoteCode);
+          lastSubmittedMessage = lastMessage;
+
+          if (successCode) {
+            if (quoteCode) {
+              successCode.textContent = "Mã báo giá: " + quoteCode;
+              successCode.removeAttribute("hidden");
+            } else {
+              successCode.setAttribute("hidden", "hidden");
+            }
+          }
+
+          if (feedback) {
+            feedback.textContent = savedOk
+              ? "Đã lưu yêu cầu (" + (quoteCode || "KVNK") + ") của " + name + " (" + phone + "). Chuyên viên Kho Vang Nhập Khẩu sẽ liên hệ qua Hotline/Zalo 0973 839 632."
+              : "Tạm chưa đồng bộ máy chủ — bạn hãy bấm Sao chép hoặc mở Zalo/Messenger bên dưới để gửi ngay không mất đơn.";
+          }
+          if (successDesc) {
+            successDesc.textContent = savedOk
+              ? "Cảm ơn " + name + " (" + phone + "). Yêu cầu đã lưu vào hệ thống. Bạn có thể gửi tiếp qua Zalo hoặc Messenger bên dưới."
+              : "Cảm ơn " + name + " (" + phone + "). Đường truyền tạm gián đoạn — hãy bấm Sao chép hoặc mở Zalo/Messenger để gửi ngay.";
+          }
+          if (successZalo) {
+            var baseSuccessUrl = successZalo.getAttribute("data-base-url") || successZalo.href.split("?")[0];
+            successZalo.setAttribute("data-base-url", baseSuccessUrl);
+            successZalo.href = baseSuccessUrl + "?text=" + encodeURIComponent(lastMessage);
+            successZalo.setAttribute("data-use-last-msg", "1");
+          }
+          if (successMsg) {
+            successMsg.setAttribute("data-use-last-msg", "1");
+          }
+          copyTextSafe(lastMessage, function (copied) {
+            if (copyNote) {
+              copyNote.textContent = copied
+                ? "Đã tự động sao chép nội dung báo giá để bạn dán nhanh (Ctrl+V) vào Zalo hoặc Messenger."
+                : "";
+            }
+          });
+          if (successModal) successModal.removeAttribute("hidden");
+        }
+
+        fetch("/api/quote", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        }).then(function (resp) {
+          if (resp.ok && resp.data && resp.data.ok) {
+            finishModal(resp.data.quote_code || "", true);
+          } else {
+            finishModal("", false);
+            if (resp.data && resp.data.error && feedback) {
+              feedback.textContent = resp.data.error;
+            }
+          }
+        }).catch(function () {
+          finishModal("", false);
+        });
+      });
+    }
+
+    var omniLinks = document.querySelectorAll("[data-omnichannel]");
+    for (var o = 0; o < omniLinks.length; o += 1) {
+      omniLinks[o].addEventListener("click", function (ev) {
+        var el = ev.currentTarget;
+        var channel = el.getAttribute("data-omnichannel") === "messenger" ? "messenger" : "zalo";
+        var useLast = el.getAttribute("data-use-last-msg") === "1" && lastSubmittedMessage;
+        var msgToCopy = useLast ? lastSubmittedMessage : buildOmnichannelText("");
+
+        if (channel === "zalo") {
+          var baseZ = el.getAttribute("data-base-url") || (el.href ? el.href.split("?")[0] : "");
+          if (baseZ) {
+            el.setAttribute("data-base-url", baseZ);
+            el.href = baseZ + "?text=" + encodeURIComponent(msgToCopy);
+          }
+        }
+
+        copyTextSafe(msgToCopy, function () {
+          if (channel === "messenger") {
+            showToast("Đã sao chép danh sách (" + getTotalPickQty() + " món)! Hãy bấm Dán (Ctrl+V) trong Messenger.");
+          } else {
+            showToast("Đã sao chép nội dung & mở Zalo Tư Vấn (0973 839 632).");
+          }
+        });
+
+        if (!useLast) {
+          var intentPayload = buildPayload(channel, makeIdempotencyKey(channel));
+          try {
+            fetch("/api/quote", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(intentPayload),
+              keepalive: true
+            }).catch(function () {});
+          } catch (_) {}
+        }
       });
     }
 
     if (successCopy) {
       successCopy.addEventListener("click", function () {
-        if (navigator.clipboard && navigator.clipboard.writeText && lastMessage) {
-          navigator.clipboard.writeText(lastMessage).then(function () {
-            if (copyNote) copyNote.textContent = "Đã sao chép nội dung báo giá để dán nhanh vào Zalo.";
-          }).catch(function () {
-            if (copyNote) copyNote.textContent = lastMessage;
-          });
-        } else if (copyNote) {
-          copyNote.textContent = lastMessage;
-        }
+        var txt = lastMessage || buildOmnichannelText("");
+        copyTextSafe(txt, function (copied) {
+          if (copyNote) {
+            copyNote.textContent = copied
+              ? "Đã sao chép nội dung báo giá để dán nhanh vào Zalo hoặc Messenger."
+              : txt;
+          }
+        });
       });
     }
 

@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quản trị báo giá B2B — Kho Vang Nhập Khẩu</title>
+  <style>
+    @layer thm.tokens {
+      [data-thm-isolate="domain"] {
+        --thm-bg-main: #f8f2ee;
+        --bg-main: var(--thm-bg-main);
+        --adm-bg: #f8f2ee;
+        --adm-surface: #ffffff;
+        --adm-border: #e5d4ca;
+        --adm-red: #8f0e15;
+        --adm-red-hover: #70090f;
+        --adm-gold: #c99a1e;
+        --adm-ink: #1f1715;
+        --adm-muted: #5c4b46;
+        --adm-zalo: #0057c2;
+        --adm-msg: #0066da;
+        --adm-form: #166534;
+        --adm-pill-bg: #f3e8e2;
+        --adm-danger-bg: #fee2e2;
+        --adm-danger-ink: #991b1b;
+        --adm-white: #ffffff;
+      }
+    }
+
+    @layer thm.app {
+      [data-thm-isolate="domain"] {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background-color: var(--adm-bg);
+        color: var(--adm-ink);
+        min-height: 100vh;
+      }
+
+      [data-thm-isolate="domain"] .adm-head {
+        background-color: var(--adm-red);
+        color: var(--adm-white);
+        padding: 16px 20px;
+        border-bottom: 3px solid var(--adm-gold);
+      }
+
+      [data-thm-isolate="domain"] .adm-head-in {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      [data-thm-isolate="domain"] .adm-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      [data-thm-isolate="domain"] .adm-sub {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--adm-white);
+        opacity: 0.92;
+      }
+
+      [data-thm-isolate="domain"] .adm-wrap {
+        max-width: 1200px;
+        margin: 24px auto;
+        padding: 0 16px 48px;
+      }
+
+      [data-thm-isolate="domain"] .adm-card {
+        background-color: var(--adm-surface);
+        border: 1px solid var(--adm-border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      [data-thm-isolate="domain"] .adm-login-box {
+        max-width: 460px;
+        margin: 32px auto;
+      }
+
+      [data-thm-isolate="domain"] .adm-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      [data-thm-isolate="domain"] .adm-input {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid var(--adm-border);
+        border-radius: 8px;
+        font-size: 15px;
+        color: var(--adm-ink);
+        background-color: var(--adm-surface);
+      }
+
+      [data-thm-isolate="domain"] .adm-btn {
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      [data-thm-isolate="domain"] .adm-btn-primary {
+        background-color: var(--adm-red);
+        color: var(--adm-white);
+      }
+
+      [data-thm-isolate="domain"] .adm-btn-primary:hover {
+        background-color: var(--adm-red-hover);
+      }
+
+      [data-thm-isolate="domain"] .adm-btn-ghost {
+        background-color: var(--adm-surface);
+        color: var(--adm-ink);
+        border-color: var(--adm-border);
+      }
+
+      [data-thm-isolate="domain"] .adm-btn-danger {
+        min-height: 36px;
+        padding: 6px 10px;
+        background-color: var(--adm-danger-bg);
+        color: var(--adm-danger-ink);
+        border-radius: 6px;
+        border: 1px solid var(--adm-border);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      [data-thm-isolate="domain"] .adm-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+
+      [data-thm-isolate="domain"] .adm-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      [data-thm-isolate="domain"] .adm-select {
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1px solid var(--adm-border);
+        border-radius: 8px;
+        background-color: var(--adm-surface);
+        color: var(--adm-ink);
+        font-size: 14px;
+      }
+
+      [data-thm-isolate="domain"] .adm-status {
+        margin: 10px 0 0;
+        font-size: 14px;
+        color: var(--adm-muted);
+      }
+
+      [data-thm-isolate="domain"] .adm-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      [data-thm-isolate="domain"] .adm-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      [data-thm-isolate="domain"] .adm-table th,
+      [data-thm-isolate="domain"] .adm-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--adm-border);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      [data-thm-isolate="domain"] .adm-table th {
+        background-color: var(--adm-pill-bg);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      [data-thm-isolate="domain"] .adm-badge {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--adm-white);
+        background-color: var(--adm-muted);
+      }
+
+      [data-thm-isolate="domain"] .adm-badge-zalo {
+        background-color: var(--adm-zalo);
+      }
+
+      [data-thm-isolate="domain"] .adm-badge-messenger {
+        background-color: var(--adm-msg);
+      }
+
+      [data-thm-isolate="domain"] .adm-badge-form {
+        background-color: var(--adm-form);
+      }
+
+      [data-thm-isolate="domain"] .adm-phone-link {
+        color: var(--adm-red);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      [data-thm-isolate="domain"] .adm-stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      [data-thm-isolate="domain"] .adm-btn:focus-visible,
+      [data-thm-isolate="domain"] .adm-btn-danger:focus-visible,
+      [data-thm-isolate="domain"] .adm-input:focus-visible,
+      [data-thm-isolate="domain"] .adm-select:focus-visible {
+        outline: 2px solid var(--adm-gold);
+        outline-offset: 2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        [data-thm-isolate="domain"] * {
+          transition-duration: 0.01ms;
+        }
+      }
+    }
+  </style>
+</head>
+<body data-thm-isolate="domain">
+  <header class="adm-head">
+    <div class="adm-head-in">
+      <div>
+        <h1 class="adm-title">Sổ Yêu Cầu Báo Giá B2B — Kho Vang Nhập Khẩu</h1>
+        <p class="adm-sub">Lưu trữ an toàn trên Cloudflare D1 · Kênh Form, Zalo &amp; Messenger</p>
+      </div>
+      <div class="adm-actions">
+        <button type="button" id="adm-home-btn" class="adm-btn adm-btn-ghost">Về trang chủ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="adm-wrap">
+    <section id="adm-login-card" class="adm-card adm-login-box">
+      <form id="adm-login-form" class="adm-stack">
+        <div>
+          <label class="adm-label" for="adm-token-input">Mã truy cập quản trị (ADMIN_TOKEN)</label>
+          <input id="adm-token-input" class="adm-input" type="password" required autocomplete="current-password" placeholder="Nhập ADMIN_TOKEN trong file nội bộ...">
+        </div>
+        <button type="submit" class="adm-btn adm-btn-primary">Đăng nhập &amp; Tải danh sách</button>
+        <p id="adm-login-msg" class="adm-status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="adm-board-card" class="adm-card" hidden>
+      <div class="adm-toolbar">
+        <div class="adm-actions">
+          <label class="adm-label" for="adm-channel-filter">Lọc kênh:</label>
+          <select id="adm-channel-filter" class="adm-select">
+            <option value="all">Tất cả kênh</option>
+            <option value="form">Form trực tiếp</option>
+            <option value="zalo">Zalo</option>
+            <option value="messenger">Messenger</option>
+          </select>
+          <button type="button" id="adm-refresh-btn" class="adm-btn adm-btn-primary">Làm mới</button>
+          <button type="button" id="adm-export-btn" class="adm-btn adm-btn-ghost">Xuất CSV Excel</button>
+        </div>
+        <div class="adm-actions">
+          <span id="adm-count-info" class="adm-status"></span>
+          <button type="button" id="adm-logout-btn" class="adm-btn adm-btn-ghost">Đăng xuất</button>
+        </div>
+      </div>
+
+      <p id="adm-board-msg" class="adm-status" aria-live="polite"></p>
+
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Mã</th>
+              <th>Kênh</th>
+              <th>Khách hàng</th>
+              <th>Điện thoại</th>
+              <th>Đơn vị</th>
+              <th>SL dự kiến</th>
+              <th>Mẫu quan tâm &amp; SL</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="adm-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var STORAGE_KEY = "kvnk_admin_token_v1";
+      var loginCard = document.getElementById("adm-login-card");
+      var boardCard = document.getElementById("adm-board-card");
+      var loginForm = document.getElementById("adm-login-form");
+      var tokenInput = document.getElementById("adm-token-input");
+      var loginMsg = document.getElementById("adm-login-msg");
+      var boardMsg = document.getElementById("adm-board-msg");
+      var countInfo = document.getElementById("adm-count-info");
+      var filterSelect = document.getElementById("adm-channel-filter");
+      var refreshBtn = document.getElementById("adm-refresh-btn");
+      var exportBtn = document.getElementById("adm-export-btn");
+      var logoutBtn = document.getElementById("adm-logout-btn");
+      var homeBtn = document.getElementById("adm-home-btn");
+      var tbody = document.getElementById("adm-tbody");
+
+      if (homeBtn) {
+        homeBtn.addEventListener("click", function () {
+          window.location.assign(window.location.origin);
+        });
+      }
+
+      var allQuotes = [];
+      var currentToken = "";
+
+      function setToken(tok) {
+        currentToken = String(tok || "").trim();
+        try {
+          if (currentToken) {
+            window.sessionStorage.setItem(STORAGE_KEY, currentToken);
+          } else {
+            window.sessionStorage.removeItem(STORAGE_KEY);
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      }
+
+      function getSavedToken() {
+        try {
+          return window.sessionStorage.getItem(STORAGE_KEY) || "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function clearElement(el) {
+        while (el && el.firstChild) {
+          el.removeChild(el.firstChild);
+        }
+      }
+
+      function getFilteredQuotes() {
+        var ch = filterSelect ? filterSelect.value : "all";
+        if (!ch || ch === "all") return allQuotes.slice();
+        return allQuotes.filter(function (q) {
+          return q.channel === ch;
+        });
+      }
+
+      function renderTable() {
+        clearElement(tbody);
+        var rows = getFilteredQuotes();
+        if (countInfo) {
+          countInfo.textContent = "Đang hiển thị " + rows.length + " / " + allQuotes.length + " yêu cầu";
+        }
+        if (rows.length === 0) {
+          var emptyTr = document.createElement("tr");
+          var emptyTd = document.createElement("td");
+          emptyTd.colSpan = 9;
+          emptyTd.textContent = "Chưa có yêu cầu nào trong bộ lọc hiện tại.";
+          emptyTr.appendChild(emptyTd);
+          tbody.appendChild(emptyTr);
+          return;
+        }
+
+        for (var i = 0; i < rows.length; i += 1) {
+          (function (row) {
+            var tr = document.createElement("tr");
+
+            var tdTime = document.createElement("td");
+            tdTime.textContent = row.created_at || "";
+            tr.appendChild(tdTime);
+
+            var tdCode = document.createElement("td");
+            var codeStrong = document.createElement("strong");
+            codeStrong.textContent = row.quote_code || "";
+            tdCode.appendChild(codeStrong);
+            tr.appendChild(tdCode);
+
+            var tdCh = document.createElement("td");
+            var badge = document.createElement("span");
+            badge.className = "adm-badge adm-badge-" + String(row.channel || "form");
+            badge.textContent = String(row.channel || "").toUpperCase();
+            tdCh.appendChild(badge);
+            tr.appendChild(tdCh);
+
+            var tdName = document.createElement("td");
+            tdName.textContent = row.customer_name || "Khách chat nhanh";
+            tr.appendChild(tdName);
+
+            var tdPhone = document.createElement("td");
+            if (row.phone) {
+              var phoneLink = document.createElement("a");
+              phoneLink.className = "adm-phone-link";
+              phoneLink.href = "tel:" + String(row.phone).replace(/[^\d+]/g, "");
+              phoneLink.textContent = row.phone;
+              tdPhone.appendChild(phoneLink);
+            } else {
+              tdPhone.textContent = "-";
+            }
+            tr.appendChild(tdPhone);
+
+            var tdCompany = document.createElement("td");
+            tdCompany.textContent = row.company || "-";
+            tr.appendChild(tdCompany);
+
+            var tdQty = document.createElement("td");
+            tdQty.textContent = row.estimated_qty || "-";
+            tr.appendChild(tdQty);
+
+            var tdItems = document.createElement("td");
+            tdItems.textContent = row.items_summary || "";
+            tr.appendChild(tdItems);
+
+            var tdAct = document.createElement("td");
+            var delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "adm-btn-danger";
+            delBtn.textContent = "Xóa";
+            delBtn.addEventListener("click", function () {
+              deleteQuote(row.quote_code);
+            });
+            tdAct.appendChild(delBtn);
+            tr.appendChild(tdAct);
+
+            tbody.appendChild(tr);
+          })(rows[i]);
+        }
+      }
+
+      function fetchQuotes(tok) {
+        if (boardMsg) boardMsg.textContent = "Đang tải dữ liệu từ Cloudflare D1...";
+        if (loginMsg) loginMsg.textContent = "Đang xác thực...";
+
+        return fetch("/api/quotes", {
+          method: "GET",
+          headers: { "x-admin-token": tok }
+        }).then(function (res) {
+          return res.json().then(function (data) {
+            return { status: res.status, data: data };
+          });
+        }).then(function (result) {
+          if (result.status === 401) {
+            setToken("");
+            loginCard.removeAttribute("hidden");
+            boardCard.setAttribute("hidden", "");
+            if (loginMsg) loginMsg.textContent = "Sai ADMIN_TOKEN hoặc token không hợp lệ.";
+            return false;
+          }
+          if (!result.data || !result.data.ok) {
+            if (boardMsg) boardMsg.textContent = "Lỗi tải dữ liệu: " + (result.data && result.data.error ? result.data.error : "HTTP " + result.status);
+            return false;
+          }
+          setToken(tok);
+          allQuotes = Array.isArray(result.data.quotes) ? result.data.quotes : [];
+          loginCard.setAttribute("hidden", "");
+          boardCard.removeAttribute("hidden");
+          if (loginMsg) loginMsg.textContent = "";
+          if (boardMsg) boardMsg.textContent = "Đã đồng bộ " + allQuotes.length + " bản ghi mới nhất.";
+          renderTable();
+          return true;
+        }).catch(function () {
+          if (loginMsg) loginMsg.textContent = "Không kết nối được tới /api/quotes.";
+          if (boardMsg) boardMsg.textContent = "Không kết nối được tới /api/quotes.";
+          return false;
+        });
+      }
+
+      function deleteQuote(code) {
+        if (!code || !currentToken) return;
+        if (!window.confirm("Xóa bản ghi báo giá " + code + " khỏi D1?")) return;
+        fetch("/api/quotes", {
+          method: "DELETE",
+          headers: {
+            "x-admin-token": currentToken,
+            "x-quote-code": code
+          }
+        }).then(function (res) {
+          return res.json();
+        }).then(function (data) {
+          if (data && data.ok) {
+            allQuotes = allQuotes.filter(function (q) { return q.quote_code !== code; });
+            renderTable();
+            if (boardMsg) boardMsg.textContent = "Đã xóa bản ghi " + code + ".";
+          } else if (boardMsg) {
+            boardMsg.textContent = "Không xóa được bản ghi " + code + ".";
+          }
+        }).catch(function () {
+          if (boardMsg) boardMsg.textContent = "Lỗi mạng khi xóa bản ghi.";
+        });
+      }
+
+      function csvCell(val) {
+        var s = String(val == null ? "" : val).replace(/"/g, '""');
+        return '"' + s + '"';
+      }
+
+      function exportCsv() {
+        var rows = getFilteredQuotes();
+        var header = ["Thoi gian", "Ma bao gia", "Kenh", "Khach hang", "Dien thoai", "Don vi", "SL du kien", "Mau quan tam", "Ghi chu"];
+        var lines = [header.map(csvCell).join(",")];
+        for (var i = 0; i < rows.length; i += 1) {
+          var r = rows[i];
+          lines.push([
+            r.created_at,
+            r.quote_code,
+            r.channel,
+            r.customer_name,
+            r.phone ? "'" + r.phone : "",
+            r.company,
+            r.estimated_qty,
+            r.items_summary,
+            r.note
+          ].map(csvCell).join(","));
+        }
+        var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "kvnk_bao_gia_b2b.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      if (loginForm) {
+        loginForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var tok = (tokenInput.value || "").trim();
+          if (!tok) return;
+          fetchQuotes(tok);
+        });
+      }
+
+      if (filterSelect) {
+        filterSelect.addEventListener("change", renderTable);
+      }
+
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", function () {
+          if (currentToken) fetchQuotes(currentToken);
+        });
+      }
+
+      if (exportBtn) {
+        exportBtn.addEventListener("click", exportCsv);
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", function () {
+          setToken("");
+          allQuotes = [];
+          clearElement(tbody);
+          boardCard.setAttribute("hidden", "");
+          loginCard.removeAttribute("hidden");
+          if (tokenInput) tokenInput.value = "";
+        });
+      }
+
+      var saved = getSavedToken();
+      if (saved) {
+        fetchQuotes(saved);
+      }
+    })();
+  </script>
+</body>
+</html>

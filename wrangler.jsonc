@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "khovangnhapkhau",
+  "compatibility_date": "2026-12-02",
+  "pages_build_output_dir": "./public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kvnk_quotes_db",
+      "database_id": "ed8fc5c0-fb3b-4103-bfdb-db7adcfe5201"
+    }
+  ]
+}
