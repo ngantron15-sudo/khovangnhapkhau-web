@@ -564,6 +564,72 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
+
+    var hotlineToggle = document.getElementById("kv3-hotline-toggle");
+    var hotlinePop = document.getElementById("kv3-hotline-popover");
+    var hotlineClose = document.getElementById("kv3-hotline-close");
+    var mobHotlineBtn = document.getElementById("kv3-mob-hotline-btn");
+    var mobHotlineSheet = document.getElementById("kv3-mobile-hotline-sheet");
+    var mobHotlineClose = document.getElementById("kv3-mob-hotline-close");
+
+    function closeHotlines() {
+      if (hotlinePop) hotlinePop.setAttribute("hidden", "hidden");
+      if (hotlineToggle) hotlineToggle.setAttribute("aria-expanded", "false");
+      if (mobHotlineSheet) mobHotlineSheet.setAttribute("hidden", "hidden");
+      if (mobHotlineBtn) mobHotlineBtn.setAttribute("aria-expanded", "false");
+    }
+
+    if (hotlineToggle && hotlinePop) {
+      hotlineToggle.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var isHidden = hotlinePop.hasAttribute("hidden");
+        if (isHidden) {
+          hotlinePop.removeAttribute("hidden");
+          hotlineToggle.setAttribute("aria-expanded", "true");
+        } else {
+          hotlinePop.setAttribute("hidden", "hidden");
+          hotlineToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    if (hotlineClose) {
+      hotlineClose.addEventListener("click", closeHotlines);
+    }
+
+    if (mobHotlineBtn && mobHotlineSheet) {
+      mobHotlineBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var isHidden = mobHotlineSheet.hasAttribute("hidden");
+        if (isHidden) {
+          mobHotlineSheet.removeAttribute("hidden");
+          mobHotlineBtn.setAttribute("aria-expanded", "true");
+        } else {
+          mobHotlineSheet.setAttribute("hidden", "hidden");
+          mobHotlineBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    if (mobHotlineClose) {
+      mobHotlineClose.addEventListener("click", closeHotlines);
+    }
+
+    document.addEventListener("click", function (ev) {
+      var target = ev.target;
+      if (hotlinePop && !hotlinePop.hasAttribute("hidden") && !hotlinePop.contains(target) && target !== hotlineToggle) {
+        hotlinePop.setAttribute("hidden", "hidden");
+        if (hotlineToggle) hotlineToggle.setAttribute("aria-expanded", "false");
+      }
+      if (mobHotlineSheet && !mobHotlineSheet.hasAttribute("hidden") && !mobHotlineSheet.contains(target) && target !== mobHotlineBtn) {
+        mobHotlineSheet.setAttribute("hidden", "hidden");
+        if (mobHotlineBtn) mobHotlineBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") closeHotlines();
+    });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
