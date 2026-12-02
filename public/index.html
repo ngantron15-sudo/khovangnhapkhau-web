@@ -7,6 +7,9 @@
   <meta name="description" content="Kho Vang Nhập Khẩu 2027 — Dấu ấn quà Tết doanh nghiệp đẳng cấp với 6 phân khúc hộp quà rượu vang dưới 15 độ và giỏ quà không cồn giao hàng toàn quốc.">
   <meta property="og:title" content="Quà Tết Kho Vang Nhập Khẩu 2027 — Chuẩn Vang Nhập, Giá Tốt Tận Kho">
   <meta property="og:description" content="Hộp quà Tết rượu vang dưới 15% ABV và giỏ quà doanh nghiệp 2027. Hotline 0973 839 632 / 096 363 61 62.">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="stylesheet" href="vendor/mentra-theme-standard/v1.2.1/mentra-theme-standard.v1.2.1.css">
   <link rel="stylesheet" href="vendor/mentra-theme-standard/v1.2.1/mentra-core-bridge.v1.2.1.css">
   <link rel="stylesheet" href="vendor/mentra-theme-standard/v1.2.1/archetypes/T05.css">
@@ -41,6 +44,14 @@
         --nh-msg-bg: #0066DA;
         --nh-msg-hover: #0050AD;
         --nh-toast-bg: #1F140E;
+        --nh-dock-bg: #FFFDFB;
+        --nh-dock-hover: #F7ECE6;
+        --nh-shadow-dock: 0 12px 30px rgba(43, 27, 23, 0.22);
+        --nh-glass-pill: rgba(255, 253, 251, 0.94);
+        --nh-online-dot: #16A34A;
+        --nh-rail-bg: rgba(255, 253, 251, 0.96);
+        --nh-stepper-bg: #FFF7E6;
+        --nh-marquee-bg: #F9EFEA;
       }
 
       [data-thm-isolate="domain"] {
@@ -73,6 +84,14 @@
         --nh-msg-bg: #0066DA;
         --nh-msg-hover: #0050AD;
         --nh-toast-bg: #1F140E;
+        --nh-dock-bg: #FFFDFB;
+        --nh-dock-hover: #F7ECE6;
+        --nh-shadow-dock: 0 12px 30px rgba(43, 27, 23, 0.22);
+        --nh-glass-pill: rgba(255, 253, 251, 0.94);
+        --nh-online-dot: #16A34A;
+        --nh-rail-bg: rgba(255, 253, 251, 0.96);
+        --nh-stepper-bg: #FFF7E6;
+        --nh-marquee-bg: #F9EFEA;
       }
     }
 
@@ -285,6 +304,59 @@
         color: var(--nh-hero-sub);
         font-size: 0.78rem;
         font-weight: 800;
+      }
+
+      [data-thm-isolate="domain"] .nh-cart-ico {
+        width: 18px;
+        height: 18px;
+        display: none;
+        flex-shrink: 0;
+      }
+
+      [data-thm-isolate="domain"] .nh-mob-menu-btn {
+        display: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        border: 1.5px solid var(--nh-gold-bright);
+        background-color: var(--nh-red-deep);
+        color: var(--nh-hero-sub);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      [data-thm-isolate="domain"] .nh-mob-menu-ico {
+        width: 20px;
+        height: 20px;
+        display: block;
+      }
+
+      [data-thm-isolate="domain"] .nh-mob-nav-list {
+        display: grid;
+        gap: 6px;
+        margin-top: 14px;
+      }
+
+      [data-thm-isolate="domain"] .nh-mob-nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 46px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--nh-border-gold);
+        background-color: var(--nh-canvas);
+        color: var(--nh-ink);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+
+      [data-thm-isolate="domain"] .nh-mob-nav-link:hover {
+        background-color: var(--nh-dock-hover);
+        color: var(--nh-red-dark-wcag);
       }
 
       [data-thm-isolate="domain"] .nh-hero-center {
@@ -601,19 +673,17 @@
         display: none;
       }
 
-      [data-thm-isolate="domain"] .nh-prod-img-btn {
-        display: block;
+      [data-thm-isolate="domain"] .nh-prod-media {
+        position: relative;
         width: 100%;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        cursor: pointer;
-        min-height: 44px;
+        aspect-ratio: 1 / 1;
         overflow: hidden;
+        background-color: var(--nh-canvas);
       }
 
       [data-thm-isolate="domain"] .nh-prod-img {
         width: 100%;
+        height: 100%;
         aspect-ratio: 1 / 1;
         object-fit: cover;
         display: block;
@@ -624,6 +694,59 @@
 
       [data-thm-isolate="domain"] .nh-prod-card:hover .nh-prod-img {
         transform: scale(1.08);
+      }
+
+      [data-thm-isolate="domain"] .nh-abv-tag {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 2;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background-color: var(--nh-glass-pill);
+        color: var(--nh-red-dark-wcag);
+        border: 1px solid var(--nh-border-gold);
+        font-size: 0.72rem;
+        font-weight: 800;
+        line-height: 1.2;
+        pointer-events: none;
+      }
+
+      [data-thm-isolate="domain"] .nh-qv-pill {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        z-index: 3;
+        min-height: 32px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--nh-border-gold);
+        background-color: var(--nh-glass-pill);
+        color: var(--nh-ink);
+        font: inherit;
+        font-size: 0.76rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        box-shadow: var(--nh-shadow-card);
+        transition-property: background-color, color, transform;
+        transition-duration: 180ms;
+      }
+
+      [data-thm-isolate="domain"] .nh-qv-pill:hover {
+        background-color: var(--nh-red-dark-wcag);
+        color: var(--nh-surface);
+        transform: translateY(-1px);
+      }
+
+      [data-thm-isolate="domain"] .nh-qv-ico,
+      [data-thm-isolate="domain"] .nh-btn-ico {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        display: inline-block;
       }
 
       [data-thm-isolate="domain"] .nh-prod-body {
@@ -662,21 +785,205 @@
         width: 100%;
         min-height: 44px;
         padding: 10px 14px;
-        border-radius: 6px;
-        border: 0;
+        border-radius: 12px;
+        border: 1px solid var(--nh-gold-amber);
         background-color: var(--nh-gold-bright);
         background-image: linear-gradient(135deg, var(--nh-gold-bright) 0%, var(--nh-gold-amber) 100%);
         color: var(--nh-gold-ink);
         font: inherit;
         font-size: 0.9rem;
         font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
         cursor: pointer;
+        transition-property: transform, box-shadow;
+        transition-duration: 180ms;
+      }
+
+      [data-thm-isolate="domain"] .nh-prod-cta:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--nh-shadow-card);
       }
 
       [data-thm-isolate="domain"] .nh-prod-cta.is-picked {
         background-image: none;
         background-color: var(--nh-red-dark-wcag);
+        border-color: var(--nh-red-dark-wcag);
         color: var(--nh-hero-sub);
+      }
+
+      [data-thm-isolate="domain"] .nh-prod-cta[hidden],
+      [data-thm-isolate="domain"] .nh-card-stepper[hidden] {
+        display: none;
+      }
+
+      [data-thm-isolate="domain"] .nh-card-stepper {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr) 40px;
+        align-items: center;
+        gap: 6px;
+        padding: 3px;
+        border-radius: 12px;
+        border: 1.5px solid var(--nh-border-gold);
+        background-color: var(--nh-stepper-bg);
+      }
+
+      [data-thm-isolate="domain"] .nh-step-btn {
+        min-height: 36px;
+        border-radius: 9px;
+        border: 0;
+        background-color: var(--nh-red-dark-wcag);
+        color: var(--nh-surface);
+        font: inherit;
+        font-size: 1rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      [data-thm-isolate="domain"] .nh-step-qty {
+        text-align: center;
+        font-weight: 800;
+        font-size: 0.86rem;
+        color: var(--nh-red-dark-wcag);
+        white-space: nowrap;
+      }
+
+      /* LUXURY MARQUEE & QUICK B2B CHIPS */
+      [data-thm-isolate="domain"] .nh-marquee-sec {
+        padding-block: 30px;
+        background-color: var(--nh-marquee-bg);
+        border-top: 1px solid var(--nh-border-gold);
+        border-bottom: 1px solid var(--nh-border-gold);
+      }
+
+      [data-thm-isolate="domain"] .nh-marquee-head {
+        text-align: center;
+        margin: 0 0 12px;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--nh-heading);
+        letter-spacing: 0.03em;
+      }
+
+      [data-thm-isolate="domain"] .nh-marquee-viewport {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      [data-thm-isolate="domain"] .nh-marquee-viewport::before,
+      [data-thm-isolate="domain"] .nh-marquee-viewport::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 48px;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      [data-thm-isolate="domain"] .nh-marquee-viewport::before {
+        left: 0;
+        background-image: linear-gradient(to right, var(--nh-marquee-bg), transparent);
+      }
+
+      [data-thm-isolate="domain"] .nh-marquee-viewport::after {
+        right: 0;
+        background-image: linear-gradient(to left, var(--nh-marquee-bg), transparent);
+      }
+
+      [data-thm-isolate="domain"] .nh-marquee-track {
+        display: flex;
+        align-items: stretch;
+        gap: 16px;
+        width: max-content;
+        animation: kv-marquee-scroll 34s linear infinite;
+      }
+
+      [data-thm-isolate="domain"] .nh-marquee-viewport:hover .nh-marquee-track {
+        animation-play-state: paused;
+      }
+
+      [data-thm-isolate="domain"] .nh-marquee-card {
+        flex-shrink: 0;
+        min-width: 196px;
+        padding: 12px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--nh-border-gold);
+        background-color: var(--nh-surface);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: var(--nh-shadow-card);
+      }
+
+      [data-thm-isolate="domain"] .nh-marquee-ico {
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        background-color: var(--nh-stepper-bg);
+        color: var(--nh-red-dark-wcag);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      [data-thm-isolate="domain"] .nh-marquee-title {
+        display: block;
+        font-size: 0.86rem;
+        font-weight: 800;
+        color: var(--nh-heading);
+        white-space: nowrap;
+      }
+
+      [data-thm-isolate="domain"] .nh-marquee-sub {
+        display: block;
+        font-size: 0.74rem;
+        color: var(--nh-muted);
+        white-space: nowrap;
+      }
+
+      @keyframes kv-marquee-scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      [data-thm-isolate="domain"] .nh-quick-qty-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      [data-thm-isolate="domain"] .nh-quick-chip {
+        min-height: 36px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--nh-border-gold);
+        background-color: var(--nh-canvas);
+        color: var(--nh-ink);
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition-property: background-color, color;
+        transition-duration: 160ms;
+      }
+
+      [data-thm-isolate="domain"] .nh-quick-chip.is-active,
+      [data-thm-isolate="domain"] .nh-quick-chip:hover {
+        background-color: var(--nh-red-dark-wcag);
+        color: var(--nh-surface);
       }
 
       /* 7. SPECIAL OFFERS (3 CARDS WITH GOLD BORDER & RED-GOLD WASH) */
@@ -804,6 +1111,7 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
+        align-items: start;
       }
 
       [data-thm-isolate="domain"] .nh-label {
@@ -921,12 +1229,123 @@
         z-index: 45;
         display: grid;
         gap: 10px;
+        padding: 8px 6px;
+        border-radius: 999px;
+        background-color: var(--nh-rail-bg);
+        border: 1.5px solid var(--nh-border-gold);
+        box-shadow: var(--nh-shadow-dock);
       }
 
-      [data-thm-isolate="domain"] .nh-hotline-wrap {
+      [data-thm-isolate="domain"] .nh-hotline-wrap,
+      [data-thm-isolate="domain"] .nh-float-item {
         position: relative;
         display: inline-flex;
         justify-content: center;
+      }
+
+      [data-thm-isolate="domain"] .nh-float-label {
+        display: none;
+        position: absolute;
+        right: 60px;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 6px 12px;
+        border-radius: 999px;
+        background-color: var(--nh-toast-bg);
+        color: var(--nh-surface);
+        border: 1px solid var(--nh-border-gold);
+        font-size: 0.78rem;
+        font-weight: 700;
+        white-space: nowrap;
+        pointer-events: none;
+        box-shadow: var(--nh-shadow-card);
+      }
+
+      [data-thm-isolate="domain"] .nh-hotline-wrap:hover .nh-float-label,
+      [data-thm-isolate="domain"] .nh-float-item:hover .nh-float-label {
+        display: inline-block;
+      }
+
+      [data-thm-isolate="domain"] .nh-online-dot {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 11px;
+        height: 11px;
+        border-radius: 999px;
+        background-color: var(--nh-online-dot);
+        border: 2px solid var(--nh-surface);
+        pointer-events: none;
+      }
+
+      [data-thm-isolate="domain"] .nh-live-ticker {
+        margin: 0 auto 16px;
+        width: fit-content;
+        max-width: 94%;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background-color: var(--nh-surface);
+        border: 1px solid var(--nh-border-gold);
+        box-shadow: var(--nh-shadow-card);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      [data-thm-isolate="domain"] .nh-live-ticker[hidden] {
+        display: none;
+      }
+
+      [data-thm-isolate="domain"] .nh-live-ticker-ico {
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        background-color: var(--nh-red-dark-wcag);
+        color: var(--nh-hero-text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      [data-thm-isolate="domain"] .nh-live-ticker-body {
+        min-width: 0;
+        flex: 1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 8px;
+      }
+
+      [data-thm-isolate="domain"] .nh-live-ticker-title {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: var(--nh-red-dark-wcag);
+        white-space: nowrap;
+      }
+
+      [data-thm-isolate="domain"] .nh-live-ticker-text {
+        display: inline-block;
+        font-size: 0.8rem;
+        color: var(--nh-ink);
+        line-height: 1.35;
+      }
+
+      [data-thm-isolate="domain"] .nh-live-ticker-close {
+        min-width: 26px;
+        min-height: 26px;
+        border-radius: 999px;
+        border: 1px solid var(--nh-border-gold);
+        background-color: var(--nh-canvas);
+        color: var(--nh-ink);
+        font-weight: 800;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      [data-thm-isolate="domain"] .nh-mob-top-btn {
+        display: none;
       }
 
       [data-thm-isolate="domain"] .nh-float-call,
@@ -1084,8 +1503,8 @@
 
       [data-thm-isolate="domain"] .nh-scroll-top {
         position: fixed;
-        right: 18px;
-        bottom: 204px;
+        right: 25px;
+        bottom: 238px;
         z-index: 47;
         width: 52px;
         height: 52px;
@@ -1411,6 +1830,15 @@
         gap: 16px;
       }
 
+      [data-thm-isolate="domain"] .nh-qv-card {
+        max-width: 600px;
+      }
+
+      [data-thm-isolate="domain"] .nh-qv-title {
+        font-size: 1.28rem;
+        line-height: 1.3;
+      }
+
       [data-thm-isolate="domain"] .nh-qv-grid {
         display: grid;
         grid-template-columns: 190px minmax(0, 1fr);
@@ -1429,6 +1857,9 @@
         [data-thm-isolate="domain"] .nh-top-nav {
           display: none;
         }
+        [data-thm-isolate="domain"] .nh-mob-menu-btn {
+          display: inline-flex;
+        }
         [data-thm-isolate="domain"] .nh-pedestal-row,
         [data-thm-isolate="domain"] .nh-grid-4 {
           grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1443,21 +1874,88 @@
 
       @media (max-width: 767px) {
         [data-thm-isolate="domain"] .nh-hero {
-          padding-top: 86px;
+          padding-top: 72px;
+        }
+        [data-thm-isolate="domain"] .nh-topbar {
+          gap: 10px;
+          padding-block: 8px;
+        }
+        [data-thm-isolate="domain"] .nh-brand-link {
+          flex: 1;
+          min-width: 0;
+          gap: 8px;
+          overflow: hidden;
         }
         [data-thm-isolate="domain"] .nh-logo-round {
-          width: 44px;
-          height: 44px;
+          width: 36px;
+          height: 36px;
+        }
+        [data-thm-isolate="domain"] .nh-brand-title {
+          font-size: 0.86rem;
+          letter-spacing: 0.02em;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        [data-thm-isolate="domain"] .nh-brand-tagline {
+          display: none;
+        }
+        [data-thm-isolate="domain"] .nh-top-actions {
+          gap: 6px;
+        }
+        [data-thm-isolate="domain"] .nh-mob-top-btn {
+          display: inline-flex;
+          width: 36px;
+          height: 36px;
+          border-radius: 999px;
+          border: 1.5px solid var(--nh-gold-bright);
+          background-color: var(--nh-red-deep);
+          color: var(--nh-hero-sub);
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          padding: 0;
+        }
+        [data-thm-isolate="domain"] .nh-mob-top-btn[hidden] {
+          display: none;
+        }
+        [data-thm-isolate="domain"] .nh-mob-menu-btn {
+          width: 38px;
+          height: 38px;
+        }
+        [data-thm-isolate="domain"] .nh-cart-btn {
+          position: relative;
+          width: 38px;
+          height: 38px;
+          min-height: 38px;
+          padding: 0;
+          justify-content: center;
+          animation: none;
+        }
+        [data-thm-isolate="domain"] .nh-cart-label {
+          display: none;
+        }
+        [data-thm-isolate="domain"] .nh-cart-ico {
+          display: block;
+        }
+        [data-thm-isolate="domain"] .nh-cart-count {
+          position: absolute;
+          top: -5px;
+          right: -5px;
+          min-width: 20px;
+          height: 20px;
+          padding: 0 4px;
+          font-size: 0.72rem;
+          border: 1.5px solid var(--nh-gold-bright);
         }
         [data-thm-isolate="domain"] .nh-scroll-top {
-          right: 12px;
-          bottom: 78px;
-          width: 46px;
-          height: 46px;
+          display: none;
         }
-        [data-thm-isolate="domain"] .nh-scroll-ring-svg {
-          width: 46px;
-          height: 46px;
+        [data-thm-isolate="domain"] .nh-mobile-hotline-sheet {
+          left: 12px;
+          right: 12px;
+          bottom: 82px;
+          border-radius: 18px;
         }
         [data-thm-isolate="domain"] .nh-container {
           padding-inline: 14px;
@@ -1470,6 +1968,35 @@
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 12px;
         }
+        [data-thm-isolate="domain"] .nh-tabs {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          justify-content: flex-start;
+          gap: 8px;
+          margin-bottom: 24px;
+          padding-bottom: 6px;
+          scrollbar-width: none;
+        }
+        [data-thm-isolate="domain"] .nh-tab-pill {
+          flex-shrink: 0;
+          white-space: nowrap;
+          min-height: 40px;
+          padding: 8px 16px;
+          font-size: 0.84rem;
+        }
+        [data-thm-isolate="domain"] .nh-abv-tag {
+          top: 7px;
+          left: 7px;
+          padding: 3px 8px;
+          font-size: 0.66rem;
+        }
+        [data-thm-isolate="domain"] .nh-qv-pill {
+          right: 7px;
+          bottom: 7px;
+          min-height: 28px;
+          padding: 4px 9px;
+          font-size: 0.72rem;
+        }
         [data-thm-isolate="domain"] .nh-prod-body {
           padding: 12px;
           gap: 8px;
@@ -1477,7 +2004,16 @@
         [data-thm-isolate="domain"] .nh-stat-row,
         [data-thm-isolate="domain"] .nh-offers-grid,
         [data-thm-isolate="domain"] .nh-form-2col,
-        [data-thm-isolate="domain"] .nh-qv-grid {
+        [data-thm-isolate="domain"] .nh-qv-card {
+        max-width: 600px;
+      }
+
+      [data-thm-isolate="domain"] .nh-qv-title {
+        font-size: 1.28rem;
+        line-height: 1.3;
+      }
+
+      [data-thm-isolate="domain"] .nh-qv-grid {
           grid-template-columns: minmax(0, 1fr);
         }
         [data-thm-isolate="domain"] .nh-form-contact,
@@ -1488,49 +2024,82 @@
           display: none;
         }
         [data-thm-isolate="domain"] .nh-footer {
-          padding-bottom: 92px;
+          padding-bottom: 96px;
         }
         [data-thm-isolate="domain"] .nh-mobile-bar.is-visible {
           position: fixed;
-          left: 0;
-          right: 0;
-          bottom: 0;
+          left: 10px;
+          right: 10px;
+          bottom: 10px;
           z-index: 46;
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 8px;
-          padding: 10px 12px;
-          background-color: var(--nh-surface);
-          border-top: 2px solid var(--nh-gold);
-          box-shadow: 0 -6px 20px rgba(43, 27, 23, 0.14);
+          grid-template-columns: 1fr 1fr 1fr 1.32fr;
+          gap: 4px;
+          align-items: center;
+          padding: 6px 8px;
+          border-radius: 22px;
+          background-color: var(--nh-dock-bg);
+          border: 1.5px solid var(--nh-gold);
+          box-shadow: var(--nh-shadow-dock);
         }
-        [data-thm-isolate="domain"] .nh-mob-btn-call,
-        [data-thm-isolate="domain"] .nh-mob-btn-zalo,
-        [data-thm-isolate="domain"] .nh-mob-btn-cart {
-          min-height: 44px;
-          border-radius: 8px;
-          font: inherit;
-          font-size: 0.86rem;
-          font-weight: 800;
+        [data-thm-isolate="domain"] .nh-dock-tab {
+          min-height: 48px;
+          padding: 4px 2px;
+          border-radius: 14px;
+          border: 0;
+          background-color: transparent;
+          color: var(--nh-ink);
           text-decoration: none;
+          font: inherit;
+          font-size: 0.72rem;
+          font-weight: 700;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 3px;
+          cursor: pointer;
+          transition-property: background-color;
+          transition-duration: 180ms;
+        }
+        [data-thm-isolate="domain"] .nh-dock-tab:hover {
+          background-color: var(--nh-dock-hover);
+        }
+        [data-thm-isolate="domain"] .nh-dock-ico {
+          width: 24px;
+          height: 24px;
+          display: block;
+          flex-shrink: 0;
+        }
+        [data-thm-isolate="domain"] .nh-dock-cta {
+          min-height: 46px;
+          padding: 0 10px;
+          border-radius: 16px;
+          border: 1px solid var(--nh-gold);
+          background-color: var(--nh-red-dark-wcag);
+          color: var(--nh-hero-text);
+          font: inherit;
+          font-size: 0.82rem;
+          font-weight: 800;
           display: inline-flex;
           align-items: center;
           justify-content: center;
+          gap: 6px;
           cursor: pointer;
-          border: 0;
+          white-space: nowrap;
         }
-        [data-thm-isolate="domain"] .nh-mob-btn-call {
-          background-color: #15803D;
-          color: #FFFFFF;
-        }
-        [data-thm-isolate="domain"] .nh-mob-btn-zalo {
-          background-color: #0047B3;
-          color: #FFFFFF;
-        }
-        [data-thm-isolate="domain"] .nh-mob-btn-cart {
+        [data-thm-isolate="domain"] .nh-dock-badge {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 20px;
+          height: 20px;
+          padding: 0 5px;
+          border-radius: 999px;
           background-color: var(--nh-gold-bright);
-          background-image: linear-gradient(135deg, var(--nh-gold-bright) 0%, var(--nh-gold-amber) 100%);
           color: var(--nh-gold-ink);
+          font-size: 0.72rem;
+          font-weight: 800;
         }
       }
 
@@ -1542,6 +2111,9 @@
           animation-iteration-count: 1;
           transition-duration: 0.01ms;
           scroll-behavior: auto;
+        }
+        [data-thm-isolate="domain"] .nh-marquee-track {
+          animation: none;
         }
         html.kv-reveal-ready [data-thm-isolate="domain"] .kv-reveal {
           opacity: 1;
@@ -1587,9 +2159,22 @@
           </nav>
 
           <div class="nh-top-actions">
+            <button type="button" id="kv3-mob-top-btn" class="nh-mob-top-btn" aria-label="Cuộn lên đầu trang" hidden>
+              <svg class="nh-float-svg-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M12 5l-7 7 1.4 1.4L11 8.8V19h2V8.8l4.6 4.6L19 12z" />
+              </svg>
+            </button>
             <button type="button" id="kv3-open-drawer-btn" class="nh-cart-btn" aria-label="Mở giỏ chọn báo giá">
-              <span>Giỏ báo giá</span>
+              <svg class="nh-cart-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" />
+              </svg>
+              <span class="nh-cart-label">Giỏ báo giá</span>
               <span id="kv3-cart-count" class="nh-cart-count">0</span>
+            </button>
+            <button type="button" id="kv3-mob-menu-btn" class="nh-mob-menu-btn" aria-label="Mở menu danh mục" aria-expanded="false" aria-controls="kv3-mob-nav-drawer">
+              <svg class="nh-mob-menu-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M3 6h18v2.2H3V6zm0 4.9h18v2.2H3v-2.2zm0 4.9h18V18H3v-2.2z" />
+              </svg>
             </button>
           </div>
         </div>
@@ -1745,6 +2330,92 @@
         </div>
       </section>
 
+      <!-- 3B. DẢI THÔNG TIN VÙNG VANG & NĂNG LỰC PHỤC VỤ DOANH NGHIỆP (LUXURY MARQUEE) -->
+      <section class="nh-marquee-sec" aria-label="Vùng vang nhập khẩu dưới 15 độ và năng lực phục vụ B2B">
+        <div class="nh-container">
+          <h2 class="nh-marquee-head">VÙNG VANG NHẬP KHẨU DƯỚI 15° ABV &amp; GIẢI PHÁP QUÀ TẾT DOANH NGHIỆP</h2>
+          <aside id="kv3-live-ticker" class="nh-live-ticker" aria-label="Hoạt động báo giá mới nhất" hidden>
+            <div class="nh-live-ticker-ico" aria-hidden="true">
+              <svg class="nh-btn-ico" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 1 7 7v4.5l1.5 2.5H3.5L5 13.5V9a7 7 0 0 1 7-7zm-2 16h4a2 2 0 1 1-4 0z" /></svg>
+            </div>
+            <div class="nh-live-ticker-body">
+              <span id="kv3-live-ticker-title" class="nh-live-ticker-title">Kho Vang Nhập Khẩu 2027</span>
+              <span id="kv3-live-ticker-text" class="nh-live-ticker-text"></span>
+            </div>
+            <button type="button" id="kv3-live-ticker-close" class="nh-live-ticker-close" aria-label="Ẩn bảng tin nhanh">×</button>
+          </aside>
+        </div>
+        <div class="nh-marquee-viewport">
+          <div class="nh-marquee-track">
+            <div class="nh-marquee-card">
+              <span class="nh-marquee-ico" aria-hidden="true">IT</span>
+              <div><span class="nh-marquee-title">Ý · Puglia Primitivo</span><span class="nh-marquee-sub">Vang đỏ nhập khẩu &lt; 15% ABV</span></div>
+            </div>
+            <div class="nh-marquee-card">
+              <span class="nh-marquee-ico" aria-hidden="true">FR</span>
+              <div><span class="nh-marquee-title">Pháp · Bordeaux</span><span class="nh-marquee-sub">Cổ điển, sang trọng biếu đối tác</span></div>
+            </div>
+            <div class="nh-marquee-card">
+              <span class="nh-marquee-ico" aria-hidden="true">CL</span>
+              <div><span class="nh-marquee-title">Chile · Central Valley</span><span class="nh-marquee-sub">Tối ưu ngân sách tiệc cuối năm</span></div>
+            </div>
+            <div class="nh-marquee-card">
+              <span class="nh-marquee-ico" aria-hidden="true">AU</span>
+              <div><span class="nh-marquee-title">Úc · Barossa Shiraz</span><span class="nh-marquee-sub">Đậm vị, đóng hộp gỗ &amp; da đôi</span></div>
+            </div>
+            <div class="nh-marquee-card">
+              <span class="nh-marquee-ico" aria-hidden="true">ES</span>
+              <div><span class="nh-marquee-title">Tây Ban Nha · Rioja</span><span class="nh-marquee-sub">Hương gỗ sồi tinh tế &lt; 15% ABV</span></div>
+            </div>
+            <div class="nh-marquee-card">
+              <span class="nh-marquee-ico" aria-hidden="true">0%</span>
+              <div><span class="nh-marquee-title">Trà – Hạt – Bánh 0% Cồn</span><span class="nh-marquee-sub">Quà tặng nhân sự &amp; công đoàn B2B</span></div>
+            </div>
+            <div class="nh-marquee-card">
+              <span class="nh-marquee-ico" aria-hidden="true">B2B</span>
+              <div><span class="nh-marquee-title">Hỗ Trợ In Logo &amp; Thiệp</span><span class="nh-marquee-sub">Phối 6 khung giá từ 300K – &gt;3TR</span></div>
+            </div>
+            <div class="nh-marquee-card">
+              <span class="nh-marquee-ico" aria-hidden="true">VN</span>
+              <div><span class="nh-marquee-title">Giao Hàng Toàn Quốc</span><span class="nh-marquee-sub">Tư vấn 1-1: 0973 839 632</span></div>
+            </div>
+            <!-- seamless duplicate set -->
+            <div class="nh-marquee-card" aria-hidden="true">
+              <span class="nh-marquee-ico">IT</span>
+              <div><span class="nh-marquee-title">Ý · Puglia Primitivo</span><span class="nh-marquee-sub">Vang đỏ nhập khẩu &lt; 15% ABV</span></div>
+            </div>
+            <div class="nh-marquee-card" aria-hidden="true">
+              <span class="nh-marquee-ico">FR</span>
+              <div><span class="nh-marquee-title">Pháp · Bordeaux</span><span class="nh-marquee-sub">Cổ điển, sang trọng biếu đối tác</span></div>
+            </div>
+            <div class="nh-marquee-card" aria-hidden="true">
+              <span class="nh-marquee-ico">CL</span>
+              <div><span class="nh-marquee-title">Chile · Central Valley</span><span class="nh-marquee-sub">Tối ưu ngân sách tiệc cuối năm</span></div>
+            </div>
+            <div class="nh-marquee-card" aria-hidden="true">
+              <span class="nh-marquee-ico">AU</span>
+              <div><span class="nh-marquee-title">Úc · Barossa Shiraz</span><span class="nh-marquee-sub">Đậm vị, đóng hộp gỗ &amp; da đôi</span></div>
+            </div>
+            <div class="nh-marquee-card" aria-hidden="true">
+              <span class="nh-marquee-ico">ES</span>
+              <div><span class="nh-marquee-title">Tây Ban Nha · Rioja</span><span class="nh-marquee-sub">Hương gỗ sồi tinh tế &lt; 15% ABV</span></div>
+            </div>
+            <div class="nh-marquee-card" aria-hidden="true">
+              <span class="nh-marquee-ico">0%</span>
+              <div><span class="nh-marquee-title">Trà – Hạt – Bánh 0% Cồn</span><span class="nh-marquee-sub">Quà tặng nhân sự &amp; công đoàn B2B</span></div>
+            </div>
+            <div class="nh-marquee-card" aria-hidden="true">
+              <span class="nh-marquee-ico">B2B</span>
+              <div><span class="nh-marquee-title">Hỗ Trợ In Logo &amp; Thiệp</span><span class="nh-marquee-sub">Phối 6 khung giá từ 300K – &gt;3TR</span></div>
+            </div>
+            <div class="nh-marquee-card" aria-hidden="true">
+              <span class="nh-marquee-ico">VN</span>
+              <div><span class="nh-marquee-title">Giao Hàng Toàn Quốc</span><span class="nh-marquee-sub">Tư vấn 1-1: 0973 839 632</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 4. KHU CATALOG 1: HỘP QUÀ TẾT RƯỢU VANG 2027 (6 KHUNG GIÁ) -->
       <section id="qua-tet-vang" class="nh-sec" aria-label="Hộp Quà Tết Rượu Vang 2027 theo 6 khung giá">
         <div class="nh-container">
@@ -1783,90 +2454,194 @@
 
           <div class="nh-grid-4">
             <article class="nh-prod-card kv-reveal" data-wine-card data-budget="300-500">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-390" aria-label="Xem chi tiết Hộp Quà Vang Khởi Xuân">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/card_set_an_khang.jpg" alt="Hộp Quà Vang Khởi Xuân khung 300K đến 500K">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="hq-390" aria-label="Xem chi tiết Hộp Quà Vang Khởi Xuân">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="hq-390">HỘP QUÀ VANG KHỞI XUÂN (300K–500K)</button>
                 <p class="nh-prod-price">390.000₫</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="hq-390" data-pick-name="Hộp Quà Vang Khởi Xuân (300K–500K)" data-pick-price="390.000₫" data-pick-img="assets/card_set_an_khang.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="hq-390" data-pick-name="Hộp Quà Vang Khởi Xuân (300K–500K)" data-pick-price="390.000₫" data-pick-img="assets/card_set_an_khang.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="hq-390" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="hq-390" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="hq-390">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="hq-390" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-wine-card data-budget="300-500">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-460" aria-label="Xem chi tiết Set Vang Đỏ & Hạt Dinh Dưỡng">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/shelf_gourmet_tea_nuts.jpg" alt="Set Vang Đỏ và Hạt Dinh Dưỡng khung 300K đến 500K">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="hq-460" aria-label="Xem chi tiết Set Vang Đỏ & Hạt Dinh Dưỡng">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="hq-460">SET VANG ĐỎ &amp; HẠT DINH DƯỠNG</button>
                 <p class="nh-prod-price">460.000₫</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="hq-460" data-pick-name="Set Vang Đỏ & Hạt Dinh Dưỡng (300K–500K)" data-pick-price="460.000₫" data-pick-img="assets/shelf_gourmet_tea_nuts.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="hq-460" data-pick-name="Set Vang Đỏ & Hạt Dinh Dưỡng (300K–500K)" data-pick-price="460.000₫" data-pick-img="assets/shelf_gourmet_tea_nuts.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="hq-460" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="hq-460" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="hq-460">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="hq-460" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-wine-card data-budget="500-700">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-620" aria-label="Xem chi tiết Hộp Quà Vang An Khang Tân Niên">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/card_set_an_khang.jpg" alt="Hộp Quà Vang An Khang Tân Niên khung 500K đến 700K">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="hq-620" aria-label="Xem chi tiết Hộp Quà Vang An Khang Tân Niên">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="hq-620">HỘP QUÀ VANG AN KHANG TÂN NIÊN</button>
                 <p class="nh-prod-price">620.000₫</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="hq-620" data-pick-name="Hộp Quà Vang An Khang Tân Niên (500K–700K)" data-pick-price="620.000₫" data-pick-img="assets/card_set_an_khang.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="hq-620" data-pick-name="Hộp Quà Vang An Khang Tân Niên (500K–700K)" data-pick-price="620.000₫" data-pick-img="assets/card_set_an_khang.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="hq-620" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="hq-620" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="hq-620">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="hq-620" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-wine-card data-budget="700-1000">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-850" aria-label="Xem chi tiết Hộp Gỗ Đôi Vang Nhập Phúc Lộc">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/card_set_thinh_vuong.jpg" alt="Hộp Gỗ Đôi Vang Nhập Phúc Lộc khung 700K đến 1TR">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="hq-850" aria-label="Xem chi tiết Hộp Gỗ Đôi Vang Nhập Phúc Lộc">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="hq-850">HỘP GỖ ĐÔI VANG NHẬP PHÚC LỘC</button>
                 <p class="nh-prod-price">850.000₫</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="hq-850" data-pick-name="Hộp Gỗ Đôi Vang Nhập Phúc Lộc (700K–1TR)" data-pick-price="850.000₫" data-pick-img="assets/card_set_thinh_vuong.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="hq-850" data-pick-name="Hộp Gỗ Đôi Vang Nhập Phúc Lộc (700K–1TR)" data-pick-price="850.000₫" data-pick-img="assets/card_set_thinh_vuong.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="hq-850" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="hq-850" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="hq-850">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="hq-850" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-wine-card data-budget="1000-2000">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-1450" aria-label="Xem chi tiết Hộp Da Đôi Thịnh Vượng 2027">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/card_set_thinh_vuong.jpg" alt="Hộp Da Đôi Thịnh Vượng 2027 khung 1TR đến 2TR">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="hq-1450" aria-label="Xem chi tiết Hộp Da Đôi Thịnh Vượng 2027">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="hq-1450">HỘP DA ĐÔI THỊNH VƯỢNG 2027</button>
                 <p class="nh-prod-price">1.450.000₫</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="hq-1450" data-pick-name="Hộp Da Đôi Thịnh Vượng 2027 (1TR–2TR)" data-pick-price="1.450.000₫" data-pick-img="assets/card_set_thinh_vuong.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="hq-1450" data-pick-name="Hộp Da Đôi Thịnh Vượng 2027 (1TR–2TR)" data-pick-price="1.450.000₫" data-pick-img="assets/card_set_thinh_vuong.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="hq-1450" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="hq-1450" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="hq-1450">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="hq-1450" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-wine-card data-budget="1000-2000">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-1850" aria-label="Xem chi tiết Bộ Quà Vang Ý & Trà Hạt Cao Cấp">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/hero_b2b_gift_hamper.jpg" alt="Bộ Quà Vang Ý và Trà Hạt Cao Cấp khung 1TR đến 2TR">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="hq-1850" aria-label="Xem chi tiết Bộ Quà Vang Ý & Trà Hạt Cao Cấp">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="hq-1850">BỘ QUÀ VANG Ý &amp; TRÀ HẠT CAO CẤP</button>
                 <p class="nh-prod-price">1.850.000₫</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="hq-1850" data-pick-name="Bộ Quà Vang Ý & Trà Hạt Cao Cấp (1TR–2TR)" data-pick-price="1.850.000₫" data-pick-img="assets/hero_b2b_gift_hamper.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="hq-1850" data-pick-name="Bộ Quà Vang Ý & Trà Hạt Cao Cấp (1TR–2TR)" data-pick-price="1.850.000₫" data-pick-img="assets/hero_b2b_gift_hamper.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="hq-1850" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="hq-1850" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="hq-1850">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="hq-1850" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-wine-card data-budget="2000-3000">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-2550" aria-label="Xem chi tiết Rương Quà Vang Đối Tác Kim Cương">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/card_set_hoang_gia.jpg" alt="Rương Quà Vang Đối Tác Kim Cương khung 2TR đến 3TR">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="hq-2550" aria-label="Xem chi tiết Rương Quà Vang Đối Tác Kim Cương">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="hq-2550">RƯƠNG QUÀ VANG ĐỐI TÁC KIM CƯƠNG</button>
                 <p class="nh-prod-price">2.550.000₫</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="hq-2550" data-pick-name="Rương Quà Vang Đối Tác Kim Cương (2TR–3TR)" data-pick-price="2.550.000₫" data-pick-img="assets/card_set_hoang_gia.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="hq-2550" data-pick-name="Rương Quà Vang Đối Tác Kim Cương (2TR–3TR)" data-pick-price="2.550.000₫" data-pick-img="assets/card_set_hoang_gia.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="hq-2550" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="hq-2550" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="hq-2550">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="hq-2550" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-wine-card data-budget="tren-3tr">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="hq-3650" aria-label="Xem chi tiết Bộ Sưu Tập Vang VIP Đinh Mùi 2027">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/card_set_hoang_gia.jpg" alt="Bộ Sưu Tập Vang VIP Đinh Mùi 2027 trên 3 triệu">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="hq-3650" aria-label="Xem chi tiết Bộ Sưu Tập Vang VIP Đinh Mùi 2027">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="hq-3650">BỘ SƯU TẬP VANG VIP ĐINH MÙI 2027</button>
                 <p class="nh-prod-price">3.650.000₫</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="hq-3650" data-pick-name="Bộ Sưu Tập Vang VIP Đinh Mùi 2027 (Trên 3TR)" data-pick-price="3.650.000₫" data-pick-img="assets/card_set_hoang_gia.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="hq-3650" data-pick-name="Bộ Sưu Tập Vang VIP Đinh Mùi 2027 (Trên 3TR)" data-pick-price="3.650.000₫" data-pick-img="assets/card_set_hoang_gia.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="hq-3650" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="hq-3650" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="hq-3650">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="hq-3650" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
           </div>
@@ -1910,90 +2685,194 @@
 
           <div class="nh-grid-4">
             <article class="nh-prod-card kv-reveal" data-origin-card data-origin="y">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-y1" aria-label="Xem chi tiết Vang Đỏ Ý Puglia Primitivo">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/shelf_wine_collection.jpg" alt="Vang Đỏ Ý Puglia Primitivo">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="vx-y1" aria-label="Xem chi tiết Vang Đỏ Ý Puglia Primitivo">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="vx-y1">VANG ĐỎ Ý PUGLIA PRIMITIVO (DƯỚI 15% ABV)</button>
                 <p class="nh-prod-price">Báo giá tận kho</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="vx-y1" data-pick-name="Vang Đỏ Ý Puglia Primitivo (< 15% ABV)" data-pick-price="Báo giá tận kho" data-pick-img="assets/shelf_wine_collection.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="vx-y1" data-pick-name="Vang Đỏ Ý Puglia Primitivo (< 15% ABV)" data-pick-price="Báo giá tận kho" data-pick-img="assets/shelf_wine_collection.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="vx-y1" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="vx-y1" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="vx-y1">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="vx-y1" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-origin-card data-origin="phap">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-p1" aria-label="Xem chi tiết Hộp Quà Vang Pháp Bordeaux">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/card_set_an_khang.jpg" alt="Hộp Quà Vang Pháp Bordeaux">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="vx-p1" aria-label="Xem chi tiết Hộp Quà Vang Pháp Bordeaux">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="vx-p1">HỘP QUÀ VANG PHÁP BORDEAUX CỔ ĐIỂN</button>
                 <p class="nh-prod-price">Báo giá tận kho</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="vx-p1" data-pick-name="Hộp Quà Vang Pháp Bordeaux (< 15% ABV)" data-pick-price="Báo giá tận kho" data-pick-img="assets/card_set_an_khang.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="vx-p1" data-pick-name="Hộp Quà Vang Pháp Bordeaux (< 15% ABV)" data-pick-price="Báo giá tận kho" data-pick-img="assets/card_set_an_khang.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="vx-p1" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="vx-p1" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="vx-p1">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="vx-p1" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-origin-card data-origin="chile">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-c1" aria-label="Xem chi tiết Vang Chile Reserva Tiệc Cuối Năm">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/card_set_thinh_vuong.jpg" alt="Vang Chile Reserva Tiệc Cuối Năm">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="vx-c1" aria-label="Xem chi tiết Vang Chile Reserva Tiệc Cuối Năm">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="vx-c1">VANG CHILE RESERVA TIỆC DOANH NGHIỆP</button>
                 <p class="nh-prod-price">Giá sỉ theo thùng</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="vx-c1" data-pick-name="Vang Chile Reserva (< 15% ABV)" data-pick-price="Giá sỉ theo thùng" data-pick-img="assets/card_set_thinh_vuong.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="vx-c1" data-pick-name="Vang Chile Reserva (< 15% ABV)" data-pick-price="Giá sỉ theo thùng" data-pick-img="assets/card_set_thinh_vuong.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="vx-c1" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="vx-c1" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="vx-c1">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="vx-c1" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-origin-card data-origin="uc">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-u1" aria-label="Xem chi tiết Vang Úc Shiraz Nhập Khẩu">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/hero_b2b_gift_hamper.jpg" alt="Vang Úc Shiraz Nhập Khẩu">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="vx-u1" aria-label="Xem chi tiết Vang Úc Shiraz Nhập Khẩu">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="vx-u1">HỘP QUÀ VANG ÚC SHIRAZ ĐẬM VỊ</button>
                 <p class="nh-prod-price">Báo giá tận kho</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="vx-u1" data-pick-name="Hộp Quà Vang Úc Shiraz (< 15% ABV)" data-pick-price="Báo giá tận kho" data-pick-img="assets/hero_b2b_gift_hamper.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="vx-u1" data-pick-name="Hộp Quà Vang Úc Shiraz (< 15% ABV)" data-pick-price="Báo giá tận kho" data-pick-img="assets/hero_b2b_gift_hamper.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="vx-u1" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="vx-u1" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="vx-u1">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="vx-u1" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-origin-card data-origin="tbn">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-t1" aria-label="Xem chi tiết Vang Tây Ban Nha Tempranillo">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/shelf_wine_collection.jpg" alt="Vang Tây Ban Nha Tempranillo">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="vx-t1" aria-label="Xem chi tiết Vang Tây Ban Nha Tempranillo">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="vx-t1">VANG TÂY BAN NHA TEMPRANILLO</button>
                 <p class="nh-prod-price">Báo giá tận kho</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="vx-t1" data-pick-name="Vang Tây Ban Nha Tempranillo (< 15% ABV)" data-pick-price="Báo giá tận kho" data-pick-img="assets/shelf_wine_collection.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="vx-t1" data-pick-name="Vang Tây Ban Nha Tempranillo (< 15% ABV)" data-pick-price="Báo giá tận kho" data-pick-img="assets/shelf_wine_collection.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="vx-t1" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="vx-t1" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="vx-t1">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="vx-t1" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-origin-card data-origin="vang-no">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-n1" aria-label="Xem chi tiết Vang Nổ & Champagne Khai Tiệc">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/card_set_hoang_gia.jpg" alt="Vang Nổ và Champagne Khai Tiệc">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="vx-n1" aria-label="Xem chi tiết Vang Nổ & Champagne Khai Tiệc">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="vx-n1">VANG NỔ &amp; CHAMPAGNE KHAI TIỆC</button>
                 <p class="nh-prod-price">Báo giá tận kho</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="vx-n1" data-pick-name="Vang Nổ & Champagne (< 15% ABV)" data-pick-price="Báo giá tận kho" data-pick-img="assets/card_set_hoang_gia.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="vx-n1" data-pick-name="Vang Nổ & Champagne (< 15% ABV)" data-pick-price="Báo giá tận kho" data-pick-img="assets/card_set_hoang_gia.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="vx-n1" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="vx-n1" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="vx-n1">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="vx-n1" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-origin-card data-origin="y phap">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-y2" aria-label="Xem chi tiết Hộp Da Đôi Vang Ý & Pháp">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/card_set_thinh_vuong.jpg" alt="Hộp Da Đôi Vang Ý và Pháp">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="vx-y2" aria-label="Xem chi tiết Hộp Da Đôi Vang Ý & Pháp">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="vx-y2">HỘP DA ĐÔI VANG Ý &amp; PHÁP TÂN NIÊN</button>
                 <p class="nh-prod-price">Báo giá tận kho</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="vx-y2" data-pick-name="Hộp Da Đôi Vang Ý & Pháp (< 15% ABV)" data-pick-price="Báo giá tận kho" data-pick-img="assets/card_set_thinh_vuong.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="vx-y2" data-pick-name="Hộp Da Đôi Vang Ý & Pháp (< 15% ABV)" data-pick-price="Báo giá tận kho" data-pick-img="assets/card_set_thinh_vuong.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="vx-y2" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="vx-y2" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="vx-y2">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="vx-y2" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal" data-origin-card data-origin="chile uc">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="vx-c2" aria-label="Xem chi tiết Bộ Vang Tiệc Doanh Nghiệp Theo Thùng">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">&lt; 15° ABV</span>
                 <img class="nh-prod-img" src="assets/card_set_an_khang.jpg" alt="Bộ Vang Tiệc Doanh Nghiệp Theo Thùng">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="vx-c2" aria-label="Xem chi tiết Bộ Vang Tiệc Doanh Nghiệp Theo Thùng">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="vx-c2">BỘ VANG TIỆC DOANH NGHIỆP THEO THÙNG</button>
                 <p class="nh-prod-price">Giá sỉ tận kho</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="vx-c2" data-pick-name="Bộ Vang Tiệc Theo Thùng (< 15% ABV)" data-pick-price="Giá sỉ tận kho" data-pick-img="assets/card_set_an_khang.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="vx-c2" data-pick-name="Bộ Vang Tiệc Theo Thùng (< 15% ABV)" data-pick-price="Giá sỉ tận kho" data-pick-img="assets/card_set_an_khang.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="vx-c2" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="vx-c2" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="vx-c2">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="vx-c2" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
           </div>
@@ -2028,46 +2907,98 @@
 
           <div class="nh-grid-4">
             <article class="nh-prod-card kv-reveal">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="gq-1" aria-label="Xem chi tiết Giỏ Quà Sắc Xuân Không Cồn">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">0% Cồn</span>
                 <img class="nh-prod-img" src="assets/shelf_gourmet_tea_nuts.jpg" alt="Giỏ Quà Sắc Xuân Không Cồn">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="gq-1" aria-label="Xem chi tiết Giỏ Quà Sắc Xuân Không Cồn">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="gq-1">GIỎ QUÀ SẮC XUÂN — TRÀ &amp; HẠT (0% CỒN)</button>
                 <p class="nh-prod-price">Báo giá B2B</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="gq-1" data-pick-name="Giỏ Quà Sắc Xuân Trà & Hạt (0% ABV)" data-pick-price="Báo giá B2B" data-pick-img="assets/shelf_gourmet_tea_nuts.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="gq-1" data-pick-name="Giỏ Quà Sắc Xuân Trà & Hạt (0% ABV)" data-pick-price="Báo giá B2B" data-pick-img="assets/shelf_gourmet_tea_nuts.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="gq-1" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="gq-1" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="gq-1">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="gq-1" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="gq-2" aria-label="Xem chi tiết Hộp Quà Bánh Kẹo & Trà Nhập">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">0% Cồn</span>
                 <img class="nh-prod-img" src="assets/card_set_an_khang.jpg" alt="Hộp Quà Bánh Kẹo và Trà Nhập">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="gq-2" aria-label="Xem chi tiết Hộp Quà Bánh Kẹo & Trà Nhập">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="gq-2">HỘP QUÀ BÁNH KẸO &amp; TRÀ NHẬP KHẨU</button>
                 <p class="nh-prod-price">Báo giá B2B</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="gq-2" data-pick-name="Hộp Quà Bánh Kẹo & Trà Nhập (0% ABV)" data-pick-price="Báo giá B2B" data-pick-img="assets/card_set_an_khang.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="gq-2" data-pick-name="Hộp Quà Bánh Kẹo & Trà Nhập (0% ABV)" data-pick-price="Báo giá B2B" data-pick-img="assets/card_set_an_khang.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="gq-2" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="gq-2" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="gq-2">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="gq-2" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="gq-3" aria-label="Xem chi tiết Giỏ Quà Đoàn Viên 2027">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">0% Cồn</span>
                 <img class="nh-prod-img" src="assets/hero_b2b_gift_hamper.jpg" alt="Giỏ Quà Đoàn Viên 2027">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="gq-3" aria-label="Xem chi tiết Giỏ Quà Đoàn Viên 2027">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="gq-3">GIỎ QUÀ ĐOÀN VIÊN B2B — SET 01</button>
                 <p class="nh-prod-price">Báo giá B2B</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="gq-3" data-pick-name="Giỏ Quà Đoàn Viên B2B Set 01 (0% ABV)" data-pick-price="Báo giá B2B" data-pick-img="assets/hero_b2b_gift_hamper.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="gq-3" data-pick-name="Giỏ Quà Đoàn Viên B2B Set 01 (0% ABV)" data-pick-price="Báo giá B2B" data-pick-img="assets/hero_b2b_gift_hamper.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="gq-3" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="gq-3" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="gq-3">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="gq-3" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
 
             <article class="nh-prod-card kv-reveal">
-              <button type="button" class="nh-prod-img-btn" data-quickview-id="gq-4" aria-label="Xem chi tiết Hộp Quà Thiết Kế Riêng Theo Ngân Sách">
+              <div class="nh-prod-media">
+                <span class="nh-abv-tag">0% Cồn</span>
                 <img class="nh-prod-img" src="assets/card_set_thinh_vuong.jpg" alt="Hộp Quà Thiết Kế Riêng Theo Ngân Sách">
-              </button>
+                <button type="button" class="nh-qv-pill" data-quickview-id="gq-4" aria-label="Xem chi tiết Hộp Quà Thiết Kế Riêng Theo Ngân Sách">
+                  <svg class="nh-qv-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" /></svg>
+                  <span>Xem nhanh</span>
+                </button>
+              </div>
               <div class="nh-prod-body">
                 <button type="button" class="nh-prod-title-btn" data-quickview-id="gq-4">HỘP QUÀ THIẾT KẾ THEO YÊU CẦU</button>
                 <p class="nh-prod-price">Theo ngân sách</p>
-                <button type="button" class="nh-prod-cta" data-pick-id="gq-4" data-pick-name="Hộp Quà Thiết Kế Theo Yêu Cầu (0% ABV)" data-pick-price="Theo ngân sách" data-pick-img="assets/card_set_thinh_vuong.jpg">+ Chọn báo giá</button>
+                <button type="button" class="nh-prod-cta" data-pick-id="gq-4" data-pick-name="Hộp Quà Thiết Kế Theo Yêu Cầu (0% ABV)" data-pick-price="Theo ngân sách" data-pick-img="assets/card_set_thinh_vuong.jpg">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Chọn báo giá</span>
+                </button>
+                <div class="nh-card-stepper" data-stepper-for="gq-4" hidden>
+                  <button type="button" class="nh-step-btn" data-step-act="dec" data-step-id="gq-4" aria-label="Giảm số lượng">−</button>
+                  <span class="nh-step-qty" data-step-qty-for="gq-4">1 hộp</span>
+                  <button type="button" class="nh-step-btn" data-step-act="inc" data-step-id="gq-4" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
             </article>
           </div>
@@ -2165,9 +3096,18 @@
               <p class="nh-why-p"><strong>Hotline 2:</strong> 096 363 61 62</p>
               <p class="nh-why-p"><strong>Fanpage:</strong> facebook.com/khovangnhapkhau.vn</p>
               <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
-                <button type="button" id="kv3-open-drawer-inline" class="nh-btn-outline-warm">Mở giỏ mẫu đã chọn</button>
-                <a id="kv3-inline-zalo" class="nh-btn-zalo" data-omnichannel="zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Nhắn Zalo Ngay</a>
-                <a id="kv3-inline-msg" class="nh-btn-msg" data-omnichannel="messenger" href="https://m.me/khovangnhapkhau.vn" target="_blank" rel="noopener noreferrer">Nhắn Messenger</a>
+                <button type="button" id="kv3-open-drawer-inline" class="nh-btn-outline-warm">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                  <span>Mở giỏ mẫu đã chọn</span>
+                </button>
+                <a id="kv3-inline-zalo" class="nh-btn-zalo" data-omnichannel="zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.5 2 2 6.1 2 11.1c0 2.9 1.5 5.4 3.8 7.1-.2 1.2-.9 2.6-1.7 3.5 1.8-.1 3.7-.8 5-1.7.9.2 1.9.4 2.9.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2z" /></svg>
+                  <span>Nhắn Zalo Ngay</span>
+                </a>
+                <a id="kv3-inline-msg" class="nh-btn-msg" data-omnichannel="messenger" href="https://m.me/khovangnhapkhau.vn" target="_blank" rel="noopener noreferrer">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.2 2 11.4c0 3 1.5 5.7 3.9 7.4V22l3.4-1.9c.9.3 1.8.4 2.7.4 5.6 0 10-4.2 10-9.4C22 6.2 17.6 2 12 2zm1 12.6-2.5-2.7-5 2.7 5.5-5.8 2.5 2.7 5-2.7-5.5 5.8z" /></svg>
+                  <span>Nhắn Messenger</span>
+                </a>
               </div>
             </div>
 
@@ -2191,6 +3131,12 @@
                 <div>
                   <label class="nh-label" for="kv3-qty">Số lượng dự kiến</label>
                   <input id="kv3-qty" class="nh-input" type="text" placeholder="Ví dụ: 50 hộp quà Tết">
+                  <div class="nh-quick-qty-row" aria-label="Chọn nhanh số lượng dự kiến">
+                    <button type="button" class="nh-quick-chip" data-quick-qty="10–30 hộp">10–30 hộp</button>
+                    <button type="button" class="nh-quick-chip" data-quick-qty="30–100 hộp">30–100 hộp</button>
+                    <button type="button" class="nh-quick-chip" data-quick-qty="100–300 hộp">100–300 hộp</button>
+                    <button type="button" class="nh-quick-chip" data-quick-qty="Trên 300 hộp">Trên 300 hộp</button>
+                  </div>
                 </div>
               </div>
 
@@ -2200,7 +3146,10 @@
               </div>
 
               <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
-                <button type="submit" class="nh-btn-red">Gửi yêu cầu báo giá</button>
+                <button type="submit" class="nh-btn-red" style="gap: 8px;">
+                  <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.5 21.5l19-9.5-19-9.5v7.4l13.6 2.1-13.6 2.1z" /></svg>
+                  <span>Gửi yêu cầu báo giá</span>
+                </button>
                 <button type="button" id="kv3-clear-list" class="nh-btn-outline-warm">Xóa mẫu đã chọn</button>
               </div>
               <p id="kv3-form-feedback" class="nh-why-p" aria-live="polite"></p>
@@ -2265,7 +3214,9 @@
             <circle class="nh-ico-phone-bg" cx="18" cy="18" r="17" />
             <path class="nh-ico-white" d="M13.2 10.6c.4-.4 1-.4 1.4 0l2.1 2.1c.4.4.4 1 0 1.4l-1.2 1.2c.7 1.4 1.8 2.5 3.2 3.2l1.2-1.2c.4-.4 1-.4 1.4 0l2.1 2.1c.4.4.4 1 0 1.4l-1.4 1.4c-.9.9-2.2 1.2-3.4.7-4.1-1.6-7.4-4.9-9-9-.5-1.2-.2-2.5.7-3.4l1.4-1.4z" />
           </svg>
+          <span class="nh-online-dot" aria-hidden="true"></span>
         </button>
+        <span class="nh-float-label" aria-hidden="true">Hotline (2 số)</span>
 
         <div id="kv3-hotline-popover" class="nh-hotline-popover" role="region" aria-label="Danh sách 2 số Hotline" hidden>
           <div class="nh-hotline-pop-head">
@@ -2289,20 +3240,26 @@
         </div>
       </div>
 
-      <a id="kv3-float-msg" class="nh-float-fb" data-omnichannel="messenger" href="https://m.me/khovangnhapkhau.vn" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Messenger Facebook Kho Vang Nhập Khẩu">
-        <svg class="nh-float-svg" viewBox="0 0 36 36" aria-hidden="true">
-          <circle class="nh-ico-msg-bg" cx="18" cy="18" r="17" />
-          <path class="nh-ico-white" d="M18 9.2c-5.2 0-9.3 3.9-9.3 8.8 0 2.8 1.4 5.3 3.5 6.9v3.3l3.2-1.8c.8.2 1.7.4 2.6.4 5.2 0 9.3-3.9 9.3-8.8s-4.1-8.8-9.3-8.8zm.9 11.8l-2.4-2.5-4.6 2.5 5.1-5.4 2.4 2.5 4.5-2.5-5 5.4z" />
-        </svg>
-      </a>
+      <div class="nh-float-item">
+        <a id="kv3-float-msg" class="nh-float-fb" data-omnichannel="messenger" href="https://m.me/khovangnhapkhau.vn" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Messenger Facebook Kho Vang Nhập Khẩu">
+          <svg class="nh-float-svg" viewBox="0 0 36 36" aria-hidden="true">
+            <circle class="nh-ico-msg-bg" cx="18" cy="18" r="17" />
+            <path class="nh-ico-white" d="M18 9.2c-5.2 0-9.3 3.9-9.3 8.8 0 2.8 1.4 5.3 3.5 6.9v3.3l3.2-1.8c.8.2 1.7.4 2.6.4 5.2 0 9.3-3.9 9.3-8.8s-4.1-8.8-9.3-8.8zm.9 11.8l-2.4-2.5-4.6 2.5 5.1-5.4 2.4 2.5 4.5-2.5-5 5.4z" />
+          </svg>
+        </a>
+        <span class="nh-float-label" aria-hidden="true">Nhắn Messenger</span>
+      </div>
 
-      <a id="kv3-float-zalo" class="nh-float-zalo" data-omnichannel="zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Zalo 0973 839 632">
-        <svg class="nh-float-svg" viewBox="0 0 36 36" aria-hidden="true">
-          <circle class="nh-ico-zalo-bg" cx="18" cy="18" r="17" />
-          <path class="nh-ico-white" d="M18 8.8c-5.5 0-9.9 3.9-9.9 8.7 0 2.6 1.3 5 3.4 6.6-.2 1.1-.8 2.4-1.5 3.3 1.6-.1 3.3-.7 4.4-1.5 1.1.3 2.3.5 3.6.5 5.5 0 9.9-3.9 9.9-8.8S23.5 8.8 18 8.8z" />
-          <text class="nh-ico-zalo-txt" x="18" y="20.5" text-anchor="middle">Zalo</text>
-        </svg>
-      </a>
+      <div class="nh-float-item">
+        <a id="kv3-float-zalo" class="nh-float-zalo" data-omnichannel="zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Zalo 0973 839 632">
+          <svg class="nh-float-svg" viewBox="0 0 36 36" aria-hidden="true">
+            <circle class="nh-ico-zalo-bg" cx="18" cy="18" r="17" />
+            <path class="nh-ico-white" d="M18 8.8c-5.5 0-9.9 3.9-9.9 8.7 0 2.6 1.3 5 3.4 6.6-.2 1.1-.8 2.4-1.5 3.3 1.6-.1 3.3-.7 4.4-1.5 1.1.3 2.3.5 3.6.5 5.5 0 9.9-3.9 9.9-8.8S23.5 8.8 18 8.8z" />
+            <text class="nh-ico-zalo-txt" x="18" y="20.5" text-anchor="middle">Zalo</text>
+          </svg>
+        </a>
+        <span class="nh-float-label" aria-hidden="true">Zalo 1-1: 0973 839 632</span>
+      </div>
     </div>
 
     <!-- MOBILE HOTLINE SHEET (2 NUMBERS) -->
@@ -2327,13 +3284,70 @@
       </a>
     </div>
 
-    <!-- MOBILE BOTTOM ACTION BAR (SHOWN WHEN SCROLLED ON MOBILE) -->
+    <!-- MOBILE FLOATING PILL DOCK (SHOWN WHEN SCROLLED ON MOBILE) -->
     <div id="kv3-mobile-bar" class="nh-mobile-bar" aria-label="Thanh thao tác nhanh trên di động">
-      <button type="button" id="kv3-mob-hotline-btn" class="nh-mob-btn-call" aria-expanded="false" aria-controls="kv3-mobile-hotline-sheet" aria-label="Mở danh sách 2 số Hotline">Hotline (2 số)</button>
-      <a id="kv3-mob-zalo" class="nh-mob-btn-zalo" data-omnichannel="zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
-      <button type="button" id="kv3-mob-cart-btn" class="nh-mob-btn-cart" aria-label="Mở giỏ báo giá trên di động">
-        <span>Giỏ (</span><span id="kv3-mobile-cart-count">0</span><span>)</span>
+      <button type="button" id="kv3-mob-hotline-btn" class="nh-dock-tab" aria-expanded="false" aria-controls="kv3-mobile-hotline-sheet" aria-label="Mở danh sách 2 số Hotline">
+        <svg class="nh-dock-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="nh-ico-phone-bg" cx="12" cy="12" r="11" />
+          <path class="nh-ico-white" d="M9.4 7.5c.3-.3.7-.3 1 0l1.4 1.4c.3.3.3.7 0 1l-.8.8c.5.9 1.2 1.6 2.1 2.1l.8-.8c.3-.3.7-.3 1 0l1.4 1.4c.3.3.3.7 0 1l-.9.9c-.6.6-1.5.8-2.3.5-2.7-1.1-4.9-3.3-6-6-.3-.8-.1-1.7.5-2.3l.9-.9z" />
+        </svg>
+        <span>Gọi</span>
       </button>
+      <a id="kv3-mob-zalo" class="nh-dock-tab" data-omnichannel="zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">
+        <svg class="nh-dock-ico" viewBox="0 0 36 36" aria-hidden="true">
+          <circle class="nh-ico-zalo-bg" cx="18" cy="18" r="17" />
+          <path class="nh-ico-white" d="M18 8.8c-5.5 0-9.9 3.9-9.9 8.7 0 2.6 1.3 5 3.4 6.6-.2 1.1-.8 2.4-1.5 3.3 1.6-.1 3.3-.7 4.4-1.5 1.1.3 2.3.5 3.6.5 5.5 0 9.9-3.9 9.9-8.8S23.5 8.8 18 8.8z" />
+          <text class="nh-ico-zalo-txt" x="18" y="20.5" text-anchor="middle">Zalo</text>
+        </svg>
+        <span>Zalo</span>
+      </a>
+      <a id="kv3-mob-msg" class="nh-dock-tab" data-omnichannel="messenger" href="https://m.me/khovangnhapkhau.vn" target="_blank" rel="noopener noreferrer">
+        <svg class="nh-dock-ico" viewBox="0 0 36 36" aria-hidden="true">
+          <circle class="nh-ico-msg-bg" cx="18" cy="18" r="17" />
+          <path class="nh-ico-white" d="M18 9.2c-5.2 0-9.3 3.9-9.3 8.8 0 2.8 1.4 5.3 3.5 6.9v3.3l3.2-1.8c.8.2 1.7.4 2.6.4 5.2 0 9.3-3.9 9.3-8.8s-4.1-8.8-9.3-8.8zm.9 11.8l-2.4-2.5-4.6 2.5 5.1-5.4 2.4 2.5 4.5-2.5-5 5.4z" />
+        </svg>
+        <span>Messenger</span>
+      </a>
+      <button type="button" id="kv3-mob-cart-btn" class="nh-dock-cta" aria-label="Mở giỏ báo giá trên di động">
+        <span>Báo giá</span>
+        <span id="kv3-mobile-cart-count" class="nh-dock-badge">0</span>
+      </button>
+    </div>
+
+    <!-- MOBILE NAVIGATION MENU DRAWER -->
+    <div id="kv3-mob-nav-drawer" class="nh-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="kv3-mob-nav-title" hidden>
+      <div class="nh-drawer-panel">
+        <div>
+          <div class="nh-drawer-head">
+            <h2 id="kv3-mob-nav-title" class="nh-about-h3">Danh Mục Nhanh</h2>
+            <button type="button" id="kv3-mob-nav-close" class="nh-close-btn" aria-label="Đóng menu danh mục">×</button>
+          </div>
+          <nav class="nh-mob-nav-list" aria-label="Menu di động">
+            <a class="nh-mob-nav-link" href="#dau-trang"><span>Trang chủ (Đầu trang)</span><span>↑</span></a>
+            <a class="nh-mob-nav-link" href="#ve-kvnk"><span>Giới thiệu Kho Vang</span><span>›</span></a>
+            <a class="nh-mob-nav-link" href="#qua-tet-vang"><span>Quà Tết Vang 6 Khung Giá</span><span>›</span></a>
+            <a class="nh-mob-nav-link" href="#vang-xuat-xu"><span>Vang Nhập Khẩu Theo Xuất Xứ</span><span>›</span></a>
+            <a class="nh-mob-nav-link" href="#gio-qua-doanh-nghiep"><span>Giỏ Quà Doanh Nghiệp (0% Cồn)</span><span>›</span></a>
+            <a class="nh-mob-nav-link" href="#nhan-tu-van"><span>Nhận Tư Vấn &amp; Báo Giá B2B</span><span>›</span></a>
+          </nav>
+        </div>
+        <div class="nh-drawer-foot">
+          <a class="nh-hotline-item" href="tel:0973839632">
+            <svg class="nh-float-svg-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <circle class="nh-ico-phone-bg" cx="12" cy="12" r="11" />
+              <path class="nh-ico-white" d="M9.4 7.5c.3-.3.7-.3 1 0l1.4 1.4c.3.3.3.7 0 1l-.8.8c.5.9 1.2 1.6 2.1 2.1l.8-.8c.3-.3.7-.3 1 0l1.4 1.4c.3.3.3.7 0 1l-.9.9c-.6.6-1.5.8-2.3.5-2.7-1.1-4.9-3.3-6-6-.3-.8-.1-1.7.5-2.3l.9-.9z" />
+            </svg>
+            <span>Hotline 1: 0973 839 632</span>
+          </a>
+          <a class="nh-hotline-item" href="tel:0963636162">
+            <svg class="nh-float-svg-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <circle class="nh-ico-phone-bg" cx="12" cy="12" r="11" />
+              <path class="nh-ico-white" d="M9.4 7.5c.3-.3.7-.3 1 0l1.4 1.4c.3.3.3.7 0 1l-.8.8c.5.9 1.2 1.6 2.1 2.1l.8-.8c.3-.3.7-.3 1 0l1.4 1.4c.3.3.3.7 0 1l-.9.9c-.6.6-1.5.8-2.3.5-2.7-1.1-4.9-3.3-6-6-.3-.8-.1-1.7.5-2.3l.9-.9z" />
+            </svg>
+            <span>Hotline 2: 096 363 61 62</span>
+          </a>
+        </div>
+      </div>
     </div>
 
     <div id="kv3-toast" class="nh-toast" role="status" aria-live="polite" hidden></div>
@@ -2375,17 +3389,34 @@
 
     <!-- QUICK VIEW MODAL -->
     <div id="kv3-qv-modal" class="nh-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kv3-qv-title" hidden>
-      <div class="nh-modal-card">
+      <div class="nh-modal-card nh-qv-card">
         <div class="nh-drawer-head">
-          <h2 id="kv3-qv-title" class="nh-about-h3">Chi tiết hộp quà</h2>
+          <h2 id="kv3-qv-title" class="nh-about-h3 nh-qv-title">Chi tiết hộp quà</h2>
           <button type="button" id="kv3-qv-close" class="nh-close-btn" aria-label="Đóng cửa sổ xem nhanh">×</button>
         </div>
         <div class="nh-qv-grid">
           <img id="kv3-qv-img" class="nh-qv-img" src="assets/card_set_an_khang.jpg" alt="Ảnh sản phẩm xem nhanh">
-          <div style="display: grid; gap: 10px;">
+          <div style="display: grid; gap: 12px;">
             <p id="kv3-qv-price" class="nh-prod-price"></p>
             <p id="kv3-qv-desc" class="nh-why-p"></p>
-            <button type="button" id="kv3-qv-pick" class="nh-btn-gold">+ Chọn vào giỏ báo giá</button>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="nh-label" style="margin: 0;">Số lượng:</span>
+              <div class="nh-qty-row" style="margin: 0;">
+                <button type="button" id="kv3-qv-dec" class="nh-qty-btn" aria-label="Giảm số lượng xem nhanh">−</button>
+                <span id="kv3-qv-qty" class="nh-qty-val">1</span>
+                <button type="button" id="kv3-qv-inc" class="nh-qty-btn" aria-label="Tăng số lượng xem nhanh">+</button>
+              </div>
+            </div>
+            <div style="display: grid; gap: 8px;">
+              <button type="button" id="kv3-qv-pick" class="nh-btn-gold" style="gap: 8px;">
+                <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3a1 1 0 0 1 1 1.1l-1.3 11.2A2 2 0 0 1 17.7 21H6.3a2 2 0 0 1-2-1.7L3 8.1A1 1 0 0 1 4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z" /></svg>
+                <span>Thêm vào giỏ báo giá</span>
+              </button>
+              <a id="kv3-qv-zalo" class="nh-btn-zalo" data-omnichannel="zalo" href="https://zalo.me/0973839632" target="_blank" rel="noopener noreferrer">
+                <svg class="nh-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.5 2 2 6.1 2 11.1c0 2.9 1.5 5.4 3.8 7.1-.2 1.2-.9 2.6-1.7 3.5 1.8-.1 3.7-.8 5-1.7.9.2 1.9.4 2.9.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2z" /></svg>
+                <span>Hỏi nhanh Zalo mẫu này</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

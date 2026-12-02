@@ -283,15 +283,34 @@
     for (var i = 0; i < pickButtons.length; i++) {
       var btn = pickButtons[i];
       var pid = btn.getAttribute("data-pick-id");
-      var isPicked = picks.some(function (p) { return p.id === pid; });
-      btn.setAttribute("aria-pressed", isPicked ? "true" : "false");
-      if (isPicked) {
-        btn.classList.add("is-picked");
-        btn.textContent = "Đã chọn ✓";
-      } else {
-        btn.classList.remove("is-picked");
-        btn.textContent = "+ Chọn báo giá";
+      var pickedItem = null;
+      for (var pIdx = 0; pIdx < picks.length; pIdx += 1) {
+        if (picks[pIdx].id === pid) {
+          pickedItem = picks[pIdx];
+          break;
+        }
       }
+      var stepperEl = document.querySelector('[data-stepper-for="' + pid + '"]');
+      var stepQtyEl = document.querySelector('[data-step-qty-for="' + pid + '"]');
+      if (pickedItem) {
+        btn.setAttribute("aria-pressed", "true");
+        btn.classList.add("is-picked");
+        if (stepperEl) {
+          btn.setAttribute("hidden", "hidden");
+          stepperEl.removeAttribute("hidden");
+          if (stepQtyEl) stepQtyEl.textContent = String(pickedItem.qty || 1) + " hộp";
+        }
+      } else {
+        btn.setAttribute("aria-pressed", "false");
+        btn.classList.remove("is-picked");
+        btn.removeAttribute("hidden");
+        if (stepperEl) stepperEl.setAttribute("hidden", "hidden");
+      }
+    }
+
+    var feedbackEl = document.getElementById("kv3-form-feedback");
+    if (feedbackEl && picks.length > 0 && feedbackEl.textContent.indexOf("Đã xóa danh sách") !== -1) {
+      feedbackEl.textContent = "";
     }
 
     renderDrawerList();
@@ -463,6 +482,30 @@
       });
     }
 
+    var stepBtns = document.querySelectorAll("[data-step-act]");
+    for (var sb = 0; sb < stepBtns.length; sb += 1) {
+      stepBtns[sb].addEventListener("click", function (ev) {
+        var sBtn = ev.currentTarget;
+        var act = sBtn.getAttribute("data-step-act");
+        var sid = sBtn.getAttribute("data-step-id");
+        if (!sid) return;
+        for (var idx = 0; idx < picks.length; idx += 1) {
+          if (picks[idx].id === sid) {
+            if (act === "inc") {
+              picks[idx].qty = Math.min(999, (picks[idx].qty || 1) + 1);
+            } else if ((picks[idx].qty || 1) > 1) {
+              picks[idx].qty = (picks[idx].qty || 1) - 1;
+            } else {
+              picks.splice(idx, 1);
+            }
+            savePicks();
+            syncPicksUI();
+            break;
+          }
+        }
+      });
+    }
+
     var qvModal = document.getElementById("kv3-qv-modal");
     var qvTitle = document.getElementById("kv3-qv-title");
     var qvPrice = document.getElementById("kv3-qv-price");
@@ -470,6 +513,25 @@
     var qvImg = document.getElementById("kv3-qv-img");
     var qvPick = document.getElementById("kv3-qv-pick");
     var qvClose = document.getElementById("kv3-qv-close");
+    var qvDec = document.getElementById("kv3-qv-dec");
+    var qvInc = document.getElementById("kv3-qv-inc");
+    var qvQtyEl = document.getElementById("kv3-qv-qty");
+    var qvZalo = document.getElementById("kv3-qv-zalo");
+    var qvQty = 1;
+
+    function syncQuickViewQty() {
+      if (qvQtyEl) qvQtyEl.textContent = String(qvQty);
+      var data = QUICKVIEW_DATA[currentQuickViewId];
+      if (qvZalo && data) {
+        var baseQvZalo = qvZalo.getAttribute("data-base-url") || (qvZalo.href ? qvZalo.href.split("?")[0] : "");
+        if (baseQvZalo) {
+          qvZalo.setAttribute("data-base-url", baseQvZalo);
+          var qvMsg = "Chào Kho Vang Nhập Khẩu, tôi muốn hỏi báo giá mẫu: " + data.title + " (" + data.price + ") x" + qvQty + " hộp.";
+          qvZalo.setAttribute("data-qv-msg", qvMsg);
+          qvZalo.href = baseQvZalo + "?text=" + encodeURIComponent(qvMsg);
+        }
+      }
+    }
 
     var qvTriggers = document.querySelectorAll("[data-quickview-id]");
     for (var j = 0; j < qvTriggers.length; j++) {
@@ -478,6 +540,14 @@
         var data = QUICKVIEW_DATA[qid];
         if (!data || !qvModal) return;
         currentQuickViewId = qid;
+        var existingPick = null;
+        for (var k = 0; k < picks.length; k += 1) {
+          if (picks[k].id === qid) {
+            existingPick = picks[k];
+            break;
+          }
+        }
+        qvQty = existingPick ? (existingPick.qty || 1) : 1;
         if (qvTitle) qvTitle.textContent = data.title;
         if (qvPrice) qvPrice.textContent = data.price;
         if (qvDesc) qvDesc.textContent = data.desc;
@@ -485,7 +555,26 @@
           qvImg.src = data.img;
           qvImg.alt = data.title;
         }
+        syncQuickViewQty();
         qvModal.removeAttribute("hidden");
+      });
+    }
+
+    if (qvDec) {
+      qvDec.addEventListener("click", function () {
+        if (qvQty > 1) {
+          qvQty -= 1;
+          syncQuickViewQty();
+        }
+      });
+    }
+
+    if (qvInc) {
+      qvInc.addEventListener("click", function () {
+        if (qvQty < 999) {
+          qvQty += 1;
+          syncQuickViewQty();
+        }
       });
     }
 
@@ -498,16 +587,27 @@
     if (qvPick && qvModal) {
       qvPick.addEventListener("click", function () {
         var data = QUICKVIEW_DATA[currentQuickViewId];
-        if (data && !picks.some(function (p) { return p.id === currentQuickViewId; })) {
-          picks.push(normalizePickItem({
-            id: currentQuickViewId,
-            name: data.title,
-            price: data.price,
-            img: data.img,
-            qty: 1
-          }));
+        if (data) {
+          var updated = false;
+          for (var m = 0; m < picks.length; m += 1) {
+            if (picks[m].id === currentQuickViewId) {
+              picks[m].qty = qvQty;
+              updated = true;
+              break;
+            }
+          }
+          if (!updated) {
+            picks.push(normalizePickItem({
+              id: currentQuickViewId,
+              name: data.title,
+              price: data.price,
+              img: data.img,
+              qty: qvQty
+            }));
+          }
           savePicks();
           syncPicksUI();
+          showToast("Đã cập nhật " + qvQty + " hộp vào giỏ báo giá.");
         }
         qvModal.setAttribute("hidden", "hidden");
       });
@@ -745,7 +845,8 @@
         var el = ev.currentTarget;
         var channel = el.getAttribute("data-omnichannel") === "messenger" ? "messenger" : "zalo";
         var useLast = el.getAttribute("data-use-last-msg") === "1" && lastSubmittedMessage;
-        var msgToCopy = useLast ? lastSubmittedMessage : buildOmnichannelText("");
+        var qvOverride = el.id === "kv3-qv-zalo" ? (el.getAttribute("data-qv-msg") || "") : "";
+        var msgToCopy = qvOverride || (useLast ? lastSubmittedMessage : buildOmnichannelText(""));
 
         if (channel === "zalo") {
           var baseZ = el.getAttribute("data-base-url") || (el.href ? el.href.split("?")[0] : "");
@@ -878,11 +979,19 @@
       if (scrollTopBtn) {
         scrollTopBtn.classList.toggle("is-visible", y > 180);
       }
+      var mobTopBtn = document.getElementById("kv3-mob-top-btn");
+      if (mobTopBtn) {
+        if (y > 220) {
+          mobTopBtn.removeAttribute("hidden");
+        } else {
+          mobTopBtn.setAttribute("hidden", "hidden");
+        }
+      }
       if (scrollRing) {
         scrollRing.style.strokeDashoffset = (RING_CIRC * (1 - ratio)).toFixed(2);
       }
       if (mobileBar) {
-        mobileBar.classList.toggle("is-visible", y > 260);
+        mobileBar.classList.toggle("is-visible", y > 160);
       }
 
       if (spyTargets.length > 0) {
@@ -905,6 +1014,13 @@
 
     if (scrollTopBtn) {
       scrollTopBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    var mobTopClickBtn = document.getElementById("kv3-mob-top-btn");
+    if (mobTopClickBtn) {
+      mobTopClickBtn.addEventListener("click", function () {
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
@@ -971,9 +1087,160 @@
       }
     });
 
+    var mobMenuBtn = document.getElementById("kv3-mob-menu-btn");
+    var mobNavDrawer = document.getElementById("kv3-mob-nav-drawer");
+    var mobNavClose = document.getElementById("kv3-mob-nav-close");
+    var mobNavLinks = document.querySelectorAll(".nh-mob-nav-link[href^='#']");
+
+    function closeMobMenu() {
+      if (mobNavDrawer) mobNavDrawer.setAttribute("hidden", "hidden");
+      if (mobMenuBtn) mobMenuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    if (mobMenuBtn && mobNavDrawer) {
+      mobMenuBtn.addEventListener("click", function () {
+        var isHidden = mobNavDrawer.hasAttribute("hidden");
+        if (isHidden) {
+          mobNavDrawer.removeAttribute("hidden");
+          mobMenuBtn.setAttribute("aria-expanded", "true");
+        } else {
+          closeMobMenu();
+        }
+      });
+    }
+
+    if (mobNavClose) {
+      mobNavClose.addEventListener("click", closeMobMenu);
+    }
+
+    if (mobNavDrawer) {
+      mobNavDrawer.addEventListener("click", function (ev) {
+        if (ev.target === mobNavDrawer) closeMobMenu();
+      });
+    }
+
+    for (var mnl = 0; mnl < mobNavLinks.length; mnl += 1) {
+      mobNavLinks[mnl].addEventListener("click", function (ev) {
+        var targetSel = ev.currentTarget.getAttribute("href");
+        closeMobMenu();
+        if (targetSel === "#dau-trang") {
+          ev.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        var targetSec = targetSel ? document.querySelector(targetSel) : null;
+        if (targetSec) {
+          ev.preventDefault();
+          var headH = pinnedHead ? pinnedHead.getBoundingClientRect().height : 62;
+          var topPos = targetSec.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - headH - 8;
+          window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
+        }
+      });
+    }
+
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") closeHotlines();
+      if (ev.key === "Escape") {
+        closeHotlines();
+        closeMobMenu();
+      }
     });
+  }
+
+  function bindQuickQtyChips() {
+    var chips = document.querySelectorAll("[data-quick-qty]");
+    var qtyInput = document.getElementById("kv3-qty");
+    var formEl = document.getElementById("kv3-quote-form");
+    if (!chips.length || !qtyInput) return;
+
+    for (var i = 0; i < chips.length; i += 1) {
+      chips[i].addEventListener("click", function (ev) {
+        var clicked = ev.currentTarget;
+        var val = clicked.getAttribute("data-quick-qty") || "";
+        qtyInput.value = val;
+        for (var j = 0; j < chips.length; j += 1) {
+          chips[j].classList.toggle("is-active", chips[j] === clicked);
+        }
+        formIdempotencyKey = "";
+        if (formEl) {
+          formEl.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      });
+    }
+  }
+
+  function bindLiveActivityTicker() {
+    var tickerEl = document.getElementById("kv3-live-ticker");
+    var titleEl = document.getElementById("kv3-live-ticker-title");
+    var textEl = document.getElementById("kv3-live-ticker-text");
+    var closeBtn = document.getElementById("kv3-live-ticker-close");
+    if (!tickerEl || !titleEl || !textEl) return;
+
+    var dismissed = false;
+    var rotateTimer = null;
+    var slides = [
+      {
+        title: "Hộp Quà Vang Dưới 15% ABV",
+        text: "Đầy đủ 6 khung giá từ 300K – >3TR sẵn hàng phục vụ doanh nghiệp."
+      },
+      {
+        title: "Ưu Đãi Đơn B2B Từ 30 Hộp",
+        text: "Hỗ trợ thiết kế thiệp chúc Tết, in logo & giao nhanh toàn quốc."
+      },
+      {
+        title: "Giỏ Quà 0% Cồn Tặng Công Đoàn",
+        text: "Trà Ô Long, hạt dinh dưỡng & bánh nhập khẩu phù hợp mọi nhân sự."
+      }
+    ];
+    var currentIdx = 0;
+
+    function showSlide() {
+      if (dismissed || slides.length === 0) return;
+      var item = slides[currentIdx % slides.length];
+      titleEl.textContent = item.title;
+      textEl.textContent = item.text;
+      tickerEl.removeAttribute("hidden");
+      currentIdx += 1;
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        dismissed = true;
+        if (rotateTimer) window.clearInterval(rotateTimer);
+        tickerEl.setAttribute("hidden", "hidden");
+      });
+    }
+
+    showSlide();
+    rotateTimer = window.setInterval(showSlide, 7000);
+
+    var isLocalStatic = (
+      window.location.hostname === "127.0.0.1" ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === ""
+    );
+
+    if (!isLocalStatic) {
+      try {
+        fetch("/api/recent-quotes").then(function (res) {
+          if (!res.ok) return null;
+          return res.json();
+        }).then(function (data) {
+          if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
+            var liveSlides = data.items.map(function (it) {
+              var chLabel = it.channel === "zalo" ? "Zalo" : (it.channel === "messenger" ? "Messenger" : "Form B2B");
+              var qtyPrefix = it.estimated_qty ? it.estimated_qty + " · " : "";
+              return {
+                title: "Yêu cầu báo giá mới (" + chLabel + ")",
+                text: qtyPrefix + String(it.product_label || "")
+              };
+            });
+            slides = liveSlides.concat(slides);
+            currentIdx = 0;
+            showSlide();
+          }
+        }).catch(function () {});
+      } catch (_) {}
+    }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -983,6 +1250,8 @@
     bindPickAndQuickView();
     bindDrawerAndModals();
     bindQuoteForm();
+    bindQuickQtyChips();
     bindScrollAndReveal();
+    bindLiveActivityTicker();
   });
 })();
